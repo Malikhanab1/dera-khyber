@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, Check, Calendar, Users, MapPin } from 'lucide-react';
 import { LOCATIONS } from '../data/siteData';
@@ -18,6 +18,12 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
   defaultLocation = 'islamabad',
 }) => {
   const [city, setCity] = useState(defaultLocation);
+
+  useEffect(() => {
+    if (open && defaultLocation) {
+      setCity(defaultLocation);
+    }
+  }, [open, defaultLocation]);
   const [guests, setGuests] = useState('4');
   const [date, setDate] = useState('2026-12-26');
   const [time, setTime] = useState('7:45 PM');
@@ -64,6 +70,9 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Reserve Your Table"
             style={{
               width: '100%',
               maxWidth: '560px',

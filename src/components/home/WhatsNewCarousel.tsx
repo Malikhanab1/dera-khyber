@@ -142,6 +142,7 @@ export const WhatsNewCarousel: React.FC = () => {
                     <img
                       src={item.image}
                       alt={item.title}
+                      loading="eager"
                       style={{
                         width: '100%',
                         height: '100%',

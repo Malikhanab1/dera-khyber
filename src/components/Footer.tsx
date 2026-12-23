@@ -10,7 +10,7 @@ const FOOTER_COLUMNS = [
     links: [
       { label: 'Careers', to: '/careers' },
       { label: 'Team', to: '/ourteam' },
-      { label: 'EduKhyber', to: '/educotetion' },
+      { label: 'EduKhyber', to: '/edukhyber' },
       { label: 'About Dera Group', to: '/our-locations' },
       { label: 'Press', to: '/press' },
     ],

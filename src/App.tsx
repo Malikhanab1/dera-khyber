@@ -55,6 +55,7 @@ export const App: React.FC = () => {
               <Route path="/whatsnew" element={<WhatsNewPage />} />
               <Route path="/press" element={<PressPage />} />
               <Route path="/ourteam" element={<OurTeamPage />} />
+              <Route path="/edukhyber" element={<EduKhyberPage />} />
               <Route path="/educotetion" element={<EduKhyberPage />} />
               <Route path="/careers" element={<CareersPage />} />
               <Route path="/privacypolicy" element={<PrivacyPolicyPage />} />

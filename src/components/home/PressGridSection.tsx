@@ -36,58 +36,56 @@ export const PressGridSection: React.FC = () => {
           }}
         >
           {PRESS_ARTICLES.map((article, idx) => (
-            <motion.a
+            <motion.div
               key={article.id}
-              href="#press"
-              onClick={(e) => {
-                e.preventDefault();
-              }}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.55, delay: idx * 0.05 }}
-              className="press-card"
             >
-              <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', background: '#111' }}>
-                <img
-                  src={article.image}
-                  alt={article.headline}
-                  className="press-card__img"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-              </div>
-
-              <div
-                style={{
-                  background: 'var(--bg-cream)',
-                  color: '#000',
-                  padding: '1.75rem 1.35rem 1.9rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  textAlign: 'center',
-                  gap: '1.1rem',
-                  flex: 1,
-                }}
-              >
-                <div style={{ minHeight: '40px', display: 'flex', alignItems: 'center' }}>
-                  <PublicationLogo name={article.publication} />
+              <Link to="/press" className="press-card" style={{ height: '100%' }}>
+                <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', background: '#111' }}>
+                  <img
+                    src={article.image}
+                    alt={article.headline}
+                    loading="eager"
+                    className="press-card__img"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
                 </div>
-                <p
+
+                <div
                   style={{
-                    fontFamily: 'var(--font-serif)',
-                    fontSize: '1.08rem',
-                    fontWeight: 600,
-                    lineHeight: 1.38,
-                    margin: 0,
-                    color: '#141210',
+                    background: 'var(--bg-cream)',
+                    color: '#000',
+                    padding: '1.75rem 1.35rem 1.9rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    textAlign: 'center',
+                    gap: '1.1rem',
+                    flex: 1,
                   }}
                 >
-                  {article.headline}
-                </p>
-              </div>
-            </motion.a>
+                  <div style={{ minHeight: '40px', display: 'flex', alignItems: 'center' }}>
+                    <PublicationLogo name={article.publication} />
+                  </div>
+                  <p
+                    style={{
+                      fontFamily: 'var(--font-serif)',
+                      fontSize: '1.08rem',
+                      fontWeight: 600,
+                      lineHeight: 1.38,
+                      margin: 0,
+                      color: '#141210',
+                    }}
+                  >
+                    {article.headline}
+                  </p>
+                </div>
+              </Link>
+            </motion.div>
           ))}
         </div>
 
