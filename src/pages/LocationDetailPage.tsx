@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LOCATIONS, TEAM_MEMBERS } from '../data/siteData';
 import { KhyberEmblem, DottedEmblemDivider } from '../components/Ornaments';
-import { LocationMap } from '../components/LocationMap';
 import { NewsletterSection } from '../components/home/NewsletterSection';
+
+const LocationMap = lazy(() => import('../components/LocationMap').then((m) => ({ default: m.LocationMap })));
 
 interface LocationDetailPageProps {
   onOpenReserve: (slug?: string) => void;
@@ -271,15 +272,17 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ onOpenRe
       <section className="stroke-full">
         <div className="inner-frame loc-space-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
           <div style={{ borderRight: '1px solid var(--gold)', minHeight: '460px' }}>
-            <LocationMap
-              locationName={loc.shortName}
-              streetLabelA={loc.streetLabelA}
-              streetLabelB={loc.streetLabelB}
-              landmark={loc.landmark}
-              accentColor={loc.accentHex}
-              pinX={loc.pinX}
-              pinY={loc.pinY}
-            />
+            <Suspense fallback={<div style={{ width: '100%', height: '100%', minHeight: '460px', background: '#050504' }} />}>
+              <LocationMap
+                locationName={loc.shortName}
+                streetLabelA={loc.streetLabelA}
+                streetLabelB={loc.streetLabelB}
+                landmark={loc.landmark}
+                accentColor={loc.accentHex}
+                pinX={loc.pinX}
+                pinY={loc.pinY}
+              />
+            </Suspense>
           </div>
           <div style={{ padding: '4rem 3rem', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2.4rem', margin: '0 0 1.4rem', fontWeight: 400 }}>Visit {loc.shortName}</h2>

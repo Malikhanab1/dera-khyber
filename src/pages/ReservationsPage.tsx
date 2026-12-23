@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, Clock, Users, MapPin, Phone, Check, Printer, ChevronDown, Sparkles } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/siteData';
 import { KhyberEmblem, CornerFretwork, DottedEmblemDivider } from '../components/Ornaments';
-import { LocationMap } from '../components/LocationMap';
+
+const LocationMap = lazy(() => import('../components/LocationMap').then((m) => ({ default: m.LocationMap })));
 
 const SEATING_OPTIONS = [
   { id: 'emerald-booth', title: 'Emerald Booths', desc: 'Plush tufted green velvet booths for 2–6 guests', icon: '✦' },
@@ -439,15 +440,17 @@ export const ReservationsPage: React.FC = () => {
           <aside style={{ display: 'flex', flexDirection: 'column', gap: '1.8rem' }}>
             <div style={{ border: '1px solid var(--gold)', background: '#070605', overflow: 'hidden' }}>
               <div style={{ height: '270px' }}>
-                <LocationMap
-                  locationName="Columbus, OH"
-                  streetLabelA="Industrial Mile Rd"
-                  streetLabelB="Georgesville Rd"
-                  landmark="West Columbus · 43228"
-                  accentColor="#1e4d2e"
-                  pinX={52}
-                  pinY={48}
-                />
+                <Suspense fallback={<div style={{ width: '100%', height: '100%', background: '#050504' }} />}>
+                  <LocationMap
+                    locationName="Columbus, OH"
+                    streetLabelA="Industrial Mile Rd"
+                    streetLabelB="Georgesville Rd"
+                    landmark="West Columbus · 43228"
+                    accentColor="#1e4d2e"
+                    pinX={52}
+                    pinY={48}
+                  />
+                </Suspense>
               </div>
               <div style={{ padding: '1.8rem 1.8rem 2rem', borderTop: '1px solid var(--gold)' }}>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', margin: '0 0 1rem', fontWeight: 400 }}>

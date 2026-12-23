@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { LOCATIONS } from '../../data/siteData';
-import { LocationMap } from '../LocationMap';
 import { DottedEmblemDivider } from '../Ornaments';
+
+const LocationMap = lazy(() => import('../LocationMap').then((m) => ({ default: m.LocationMap })));
 
 interface VisitUsSectionProps {
   onOpenReserve?: (slug: string) => void;
@@ -30,15 +31,17 @@ export const VisitUsSection: React.FC<VisitUsSectionProps> = ({ onOpenReserve })
           }}
           className="visit-us-map-col"
         >
-          <LocationMap
-            locationName={activeLoc.shortName}
-            streetLabelA={activeLoc.streetLabelA}
-            streetLabelB={activeLoc.streetLabelB}
-            landmark={activeLoc.landmark}
-            accentColor={activeLoc.accentHex}
-            pinX={activeLoc.pinX}
-            pinY={activeLoc.pinY}
-          />
+          <Suspense fallback={<div style={{ width: '100%', height: '100%', minHeight: '460px', background: '#050504' }} />}>
+            <LocationMap
+              locationName={activeLoc.shortName}
+              streetLabelA={activeLoc.streetLabelA}
+              streetLabelB={activeLoc.streetLabelB}
+              landmark={activeLoc.landmark}
+              accentColor={activeLoc.accentHex}
+              pinX={activeLoc.pinX}
+              pinY={activeLoc.pinY}
+            />
+          </Suspense>
         </div>
 
         {/* Right: Interactive Location Tabs & Details */}
