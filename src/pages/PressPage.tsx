@@ -11,7 +11,7 @@ export const PressPage: React.FC = () => {
             In The News
           </span>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.4rem, 4.5vw, 3.8rem)', margin: '0.6rem 0 0', fontWeight: 400 }}>
-            Press &amp; Accolades
+            Reels, Press &amp; Videos
           </h1>
         </div>
 

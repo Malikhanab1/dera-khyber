@@ -24,7 +24,7 @@ export const PressGridSection: React.FC = () => {
             fontWeight: 400,
           }}
         >
-          Press
+          Reels, Press &amp; Reviews
         </h2>
 
         <div
@@ -91,7 +91,7 @@ export const PressGridSection: React.FC = () => {
 
         <div style={{ textAlign: 'center', marginTop: '3.6rem' }}>
           <Link to="/press" className="btn-gold-outline">
-            See All Press
+            Watch All Reels &amp; Press
           </Link>
         </div>
 
