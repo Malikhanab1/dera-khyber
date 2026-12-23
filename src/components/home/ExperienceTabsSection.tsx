@@ -76,11 +76,12 @@ export const ExperienceTabsSection: React.FC = () => {
           <span
             style={{
               fontFamily: 'var(--font-sans)',
-              fontSize: '0.78rem',
-              letterSpacing: '0.22em',
+              fontSize: '0.84rem',
+              letterSpacing: '0.24em',
               textTransform: 'uppercase',
-              color: 'var(--gold-bright)',
-              marginBottom: '0.5rem',
+              color: '#efe8db',
+              textShadow: '0 2px 14px rgba(0,0,0,0.88)',
+              marginBottom: '0.6rem',
             }}
           >
             The Dera Khyber Experience

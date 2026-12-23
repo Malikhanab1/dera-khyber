@@ -94,6 +94,34 @@ export const PressGridSection: React.FC = () => {
             See All Press
           </Link>
         </div>
+
+        {/* Tiny symmetrical gold lantern/diamond corner accents matching tail_06.jpg */}
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: '1.1rem',
+            bottom: '1.3rem',
+            width: '10px',
+            height: '14px',
+            background: 'linear-gradient(180deg, #e0b363 0%, #9c6a18 100%)',
+            clipPath: 'polygon(50% 0%, 100% 35%, 82% 100%, 18% 100%, 0% 35%)',
+            opacity: 0.9,
+          }}
+        />
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            right: '1.1rem',
+            bottom: '1.3rem',
+            width: '10px',
+            height: '14px',
+            background: 'linear-gradient(180deg, #e0b363 0%, #9c6a18 100%)',
+            clipPath: 'polygon(50% 0%, 100% 35%, 82% 100%, 18% 100%, 0% 35%)',
+            opacity: 0.9,
+          }}
+        />
       </div>
 
       <style>{`

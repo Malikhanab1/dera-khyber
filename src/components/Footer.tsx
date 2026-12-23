@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Instagram, Facebook } from 'lucide-react';
-import { KhyberEmblem } from './Ornaments';
+import { KhyberEmblem, CornerFretwork } from './Ornaments';
 import { NewsletterBar } from './NewsletterBar';
 
 const FOOTER_COLUMNS = [
@@ -170,42 +170,60 @@ export const Footer: React.FC = () => {
           <NewsletterBar compact />
         </div>
 
-        {/* Monumental Outlined Gold Wordmark */}
+        {/* Monumental Full-Width Glowing Outlined Gold Wordmark matching tail_08.jpg */}
         <div
           style={{
             position: 'relative',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: 'clamp(0.5rem, 1.8vw, 2rem)',
-            padding: '1rem 0 3.6rem',
+            gap: 'clamp(0.5rem, 1.8vw, 1.8rem)',
+            padding: '1.5rem 0 4.5rem',
             userSelect: 'none',
+            width: '100%',
+            overflow: 'hidden',
           }}
         >
           <span className="footer-wordmark">DERA</span>
-          <KhyberEmblem size={66} color="#b67f30" bgColor="#000" />
+          <div className="footer-emblem-glow">
+            <KhyberEmblem size={116} color="#d29d4b" bgColor="#000" />
+          </div>
           <span className="footer-wordmark">KHYBER</span>
+        </div>
+
+        {/* Bottom-left & Bottom-right corner fretwork lattice matching tail_08.jpg */}
+        <div style={{ position: 'absolute', bottom: 0, left: 0 }}>
+          <CornerFretwork position="bl" size={38} color="#b67f30" />
+        </div>
+        <div style={{ position: 'absolute', bottom: 0, right: 0 }}>
+          <CornerFretwork position="br" size={38} color="#b67f30" />
         </div>
       </div>
 
-      {/* Bottom Rule with Straddling Plaque */}
-      <div style={{ position: 'relative', borderTop: '1px solid var(--gold)', marginTop: '0.2rem' }}>
+      {/* Bottom Rule with Notched Framed Plaque */}
+      <div style={{ position: 'relative', borderTop: '1px solid var(--gold)', marginTop: '0px' }}>
         <div
+          className="notched-plaque"
           style={{
             position: 'absolute',
             top: 0,
             left: '50%',
             transform: 'translate(-50%, -50%)',
             background: '#000',
-            border: '1px solid var(--gold)',
-            padding: '0.35rem 1.8rem',
+            padding: '0.52rem 2.2rem',
             whiteSpace: 'nowrap',
-            fontSize: '0.78rem',
+            fontFamily: 'var(--font-sans)',
+            fontSize: '0.88rem',
             letterSpacing: '0.24em',
             textTransform: 'uppercase',
-            color: 'var(--gold-light)',
+            color: '#d29d4b',
+            textShadow: '0 0 14px rgba(182,127,48,0.45)',
           }}
         >
+          <span className="notched-plaque__dot notched-plaque__dot--tl" />
+          <span className="notched-plaque__dot notched-plaque__dot--tr" />
+          <span className="notched-plaque__dot notched-plaque__dot--bl" />
+          <span className="notched-plaque__dot notched-plaque__dot--br" />
           Columbus, OH · 425 Industrial Mile Rd
         </div>
 
@@ -217,28 +235,46 @@ export const Footer: React.FC = () => {
             justifyContent: 'space-between',
             alignItems: 'center',
             gap: '1rem',
-            padding: '2.1rem 3.2rem 1.8rem',
-            fontSize: '0.82rem',
+            padding: '2.4rem 3.2rem 1.8rem',
+            fontSize: '0.84rem',
             color: 'var(--text-cream-muted)',
           }}
         >
-          <span>© Dera Khyber Restaurant 2026 · Columbus, OH</span>
-          <div style={{ display: 'flex', gap: '1.8rem' }}>
-            <Link to="/our-locations">Site Credits</Link>
-            <Link to="/privacypolicy">Privacy Policy</Link>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}>
+            © Dera Khyber 2026
+            <span style={{ color: '#b67f30' }}>◆</span>
+            <Link to="/our-locations" style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+              (614) 275-2022
+            </Link>
+          </span>
+          <div style={{ display: 'flex', gap: '1.6rem', alignItems: 'center' }}>
+            <Link to="/privacypolicy" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+              <span style={{ color: '#b67f30' }}>◆</span>
+              Privacy Policy
+            </Link>
           </div>
         </div>
       </div>
 
       <style>{`
         .footer-wordmark {
-          font-family: var(--font-display);
-          font-size: clamp(2.6rem, 8.2vw, 7.6rem);
+          font-family: var(--font-sans);
+          font-size: clamp(2rem, 7.6vw, 7.2rem);
           line-height: 0.9;
-          letter-spacing: 0.1em;
+          letter-spacing: 0.05em;
           color: transparent;
-          -webkit-text-stroke: 1.2px #b67f30;
+          -webkit-text-stroke: 1.4px #d29d4b;
           text-transform: uppercase;
+          filter: drop-shadow(0 0 18px rgba(182, 127, 48, 0.42));
+          white-space: nowrap;
+        }
+        .footer-emblem-glow {
+          flex-shrink: 0;
+          filter: drop-shadow(0 0 22px rgba(182, 127, 48, 0.46));
+        }
+        .footer-emblem-glow svg {
+          width: clamp(46px, 7.8vw, 112px);
+          height: clamp(46px, 7.8vw, 112px);
         }
         .footer-mobile-chev {
           display: none;
