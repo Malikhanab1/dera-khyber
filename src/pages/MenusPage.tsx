@@ -136,7 +136,7 @@ export const MenusPage: React.FC = () => {
           style={{
             maxWidth: '1120px',
             margin: '0 auto',
-            ['--menu-accent' as string]: activeLoc.accentHex,
+            ['--menu-accent' as string]: activeLoc.accentHex === '#1e4d2e' ? '#6e1420' : activeLoc.accentHex,
           }}
         >
           <div className="menu-parchment__inner">

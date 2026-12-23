@@ -97,8 +97,10 @@ export const KhyberEmblem: React.FC<EmblemProps> = ({
 
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className}>
-      <circle cx="32" cy="32" r="30" fill={circleFill} stroke={color} strokeWidth="1.5" />
-      <circle cx="32" cy="32" r="25" stroke={strokeColor} strokeWidth="0.9" strokeOpacity="0.85" />
+      <circle cx="32" cy="32" r="30" fill={filled ? circleFill : '#2a080d'} stroke={color} strokeWidth="1.5" />
+      <circle cx="32" cy="32" r="25" stroke={strokeColor} strokeWidth="0.9" strokeOpacity="0.88" />
+      {/* Subtle royal fort arch crown echoing Dera Khyber crest logo */}
+      <path d="M22 24 L24 19 L28 21 L32 16 L36 21 L40 19 L42 24" stroke={strokeColor} strokeWidth="1.15" strokeLinejoin="round" opacity="0.9" />
       <path
         d="M32 13 C35 22, 42 29, 51 32 C42 35, 35 42, 32 51 C29 42, 22 35, 13 32 C22 29, 29 22, 32 13 Z"
         stroke={strokeColor}
@@ -196,6 +198,48 @@ export const DottedEmblemDivider: React.FC<{
 /** Vintage editorial SVG wordmarks for Press cards */
 export const PublicationLogo: React.FC<{ name: string }> = ({ name }) => {
   switch (name) {
+    case 'YouTube Shorts':
+      return (
+        <span style={{ fontFamily: 'Tenor Sans, sans-serif', fontSize: '1.18rem', letterSpacing: '0.1em', fontWeight: 700, color: '#6e1420' }}>
+          ▶ YOUTUBE SHORTS
+        </span>
+      );
+    case 'Instagram Reels':
+      return (
+        <span style={{ fontFamily: 'Marcellus, serif', fontSize: '1.22rem', letterSpacing: '0.06em', fontWeight: 600, color: '#6e1420' }}>
+          INSTAGRAM REELS
+        </span>
+      );
+    case 'TikTok':
+      return (
+        <span style={{ fontFamily: 'Tenor Sans, sans-serif', fontSize: '1.35rem', letterSpacing: '0.14em', fontWeight: 700, color: '#000' }}>
+          ♪ TikTok
+        </span>
+      );
+    case 'Facebook Reels':
+      return (
+        <span style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.26rem', fontWeight: 700, color: '#2b0d12' }}>
+          Facebook Reels
+        </span>
+      );
+    case 'Daily Jazba News':
+      return (
+        <span style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.22rem', fontWeight: 700, color: '#6e1420', letterSpacing: '0.02em' }}>
+          Daily Jazba News
+        </span>
+      );
+    case 'DoorDash':
+      return (
+        <span style={{ fontFamily: 'Tenor Sans, sans-serif', fontSize: '1.24rem', letterSpacing: '0.16em', fontWeight: 700, color: '#8f1a24' }}>
+          DOORDASH
+        </span>
+      );
+    case 'Uber Eats':
+      return (
+        <span style={{ fontFamily: 'Tenor Sans, sans-serif', fontSize: '1.24rem', letterSpacing: '0.12em', fontWeight: 700, color: '#1e4d2e' }}>
+          UBER EATS
+        </span>
+      );
     case 'Robb Report':
       return (
         <span

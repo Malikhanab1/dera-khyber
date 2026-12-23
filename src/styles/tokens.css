@@ -1,28 +1,30 @@
 :root {
-  /* Core Palette (faithfully matched to COTE editorial aesthetic) */
-  --bg-obsidian: #000000;
-  --bg-charcoal: #0b0a08;
+  /* Core Palette — Royal Burgundy, Antique Gold, Emerald Velvet & Obsidian (matched to Dera Khyber crest logo) */
+  --bg-obsidian: #050203;
+  --bg-charcoal: #0f0708;
+  --bg-burgundy: #4a0e16;
+  --bg-burgundy-rich: #6e1420;
   --bg-cream: #efe8db;
   --bg-parchment: #f1eadf;
 
   --text-cream: #efe8db;
-  --text-cream-muted: rgba(239, 232, 219, 0.72);
+  --text-cream-muted: rgba(239, 232, 219, 0.76);
   --text-dark: #141210;
   --text-black: #000000;
 
-  --gold: #b67f30;
-  --gold-light: #d29d4b;
-  --gold-bright: #e0b363;
-  --gold-ochre: #825711;
-  --gold-ochre-hover: #9a6918;
-  --gold-dim: rgba(182, 127, 48, 0.35);
-  --gold-subtle: rgba(182, 127, 48, 0.14);
+  --gold: #c28a36;
+  --gold-light: #d9a857;
+  --gold-bright: #ecc474;
+  --gold-ochre: #7d1924;
+  --gold-ochre-hover: #962230;
+  --gold-dim: rgba(194, 138, 54, 0.38);
+  --gold-subtle: rgba(110, 20, 32, 0.24);
 
-  /* Dera Khyber Columbus Signature Accents (Emerald booths & gold wood slats) */
+  /* Dera Khyber Columbus Signature Accents (Logo burgundy + emerald booths + antique gold) */
   --accent-emerald: #1e4d2e;
-  --accent-gold: #b67f30;
-  --accent-crimson: #9e1b24;
-  --accent-teal: #1c6d86;
+  --accent-gold: #c28a36;
+  --accent-crimson: #6e1420;
+  --accent-teal: #174c5c;
 
   /* Architectural Framing */
   --frame-inset: 34px;

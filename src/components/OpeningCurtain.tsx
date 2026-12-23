@@ -65,7 +65,7 @@ export const OpeningCurtain: React.FC = () => {
             bottom: 0,
             left: 0,
             width: '50.2%',
-            background: 'radial-gradient(circle at 100% 50%, #1a1308 0%, #060503 52%, #000000 100%)',
+            background: 'radial-gradient(circle at 100% 50%, #3d0c13 0%, #140507 52%, #050203 100%)',
             borderRight: '1px solid rgba(210,157,75,0.85)',
             boxShadow: 'inset -1px 0 30px rgba(182,127,48,0.18)',
             willChange: 'transform',
@@ -90,7 +90,7 @@ export const OpeningCurtain: React.FC = () => {
             bottom: 0,
             right: 0,
             width: '50.2%',
-            background: 'radial-gradient(circle at 0% 50%, #1a1308 0%, #060503 52%, #000000 100%)',
+            background: 'radial-gradient(circle at 0% 50%, #3d0c13 0%, #140507 52%, #050203 100%)',
             borderLeft: '1px solid rgba(210,157,75,0.85)',
             boxShadow: 'inset 1px 0 30px rgba(182,127,48,0.18)',
             willChange: 'transform',
@@ -220,12 +220,12 @@ export const OpeningCurtain: React.FC = () => {
               style={{
                 fontFamily: 'var(--font-sans)',
                 fontSize: '0.78rem',
-                letterSpacing: '0.3em',
+                letterSpacing: '0.24em',
                 textTransform: 'uppercase',
-                color: 'rgba(239,232,219,0.72)',
+                color: 'rgba(239,232,219,0.82)',
               }}
             >
-              Columbus, Ohio
+              A taste of tradition, made royal · Columbus, OH
             </div>
           </motion.div>
         </motion.div>

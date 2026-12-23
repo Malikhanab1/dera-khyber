@@ -80,8 +80,8 @@ export const LOCATIONS: LocationInfo[] = [
     address: '425 Industrial Mile Rd, Columbus, OH 43228',
     phone: '(614) 275-2022',
     email: 'derakhyber410@gmail.com',
-    accent: 'green',
-    accentHex: '#1e4d2e',
+    accent: 'red',
+    accentHex: '#6e1420',
     hours: [
       { label: 'Mon – Sun', time: '11:00 AM – 9:30 PM' },
       { label: 'Note', time: 'Hours may vary on holidays' },
