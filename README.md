@@ -1,31 +1,22 @@
-# Dera Khyber — Charcoal Steakhouse
+# Dera Khyber Restaurant — Columbus, OH
 
-A luxury obsidian-and-antique-gold web experience for **Dera Khyber**, inspired by the architectural framing, fluid editorial typography, interactive carousels, double-bordered parchment menus, and live-fire storytelling of modern Michelin-caliber steakhouses.
+Luxury obsidian, emerald-green, and antique-gold editorial web experience for **Dera Khyber Restaurant** in Columbus, Ohio — **now open to the public**.
 
-## Features
+- **Address:** `425 Industrial Mile Rd, Columbus, OH 43228`
+- **Phone:** `(614) 275-2022`
+- **Hours:** Daily `11:00 AM – 9:30 PM` *(holiday hours may vary)*
+- **Featured Video:** [Daily Jazba News — Now Open to the Public! Dera Khyber Columbus OH USA](https://www.facebook.com/jazba.com.pk/videos/now-open-to-the-public-dera-khyber-columbus-oh-usa/1495742195292842/)
 
-- **Architectural Gold Framing**: Persistent edge-to-edge 1px antique-gold hairline rails, corner lattice fretwork SVGs, notched double-line plaques, and a custom animated 8-point Mughal-Khyber rosette emblem.
-- **Full-Bleed Hero**: Overhead sizzling charcoal grill photography with slow Ken Burns motion, glowing ember flicker overlay, drifting smoke wisps, cream-filled gold-outlined wordmark lockup, and Pause/Play ambiance toggle.
-- **Interactive Navigation & Temple Drawer**: Multi-level dropdowns with indented sub-concepts (`Tahkhana`), straddling `BOOK A TABLE` plaque, and a full-screen arched gold mobile drawer with sticky bottom reservation CTA.
-- **Homepage Editorial Sections**:
-  - Chamfered octagonal Newsletter subscription bars with custom location combobox
-  - Brand Statement & Fretwork Mantra Equation Box (`🥩 + 🔥 + 🫖 = 😊`)
-  - 6-Column Location Hover Tiles with smooth gradient border glows & vertical title shifts
-  - Centered 3-Card Scaled **What's New?** Carousel with gold chevrons
-  - **The Dera Khyber Experience** interactive tab stack with crossfading background photography
-  - Careers & Private Dining 50/50 split sections
-  - **A feast for all your senses** sticky-headline parallax collage
-  - 7-Card Editorial **Press** grid with typographic publication logos
-  - **Visit Us** split vector map explorer with accent-coded location pills & reservation sync
-- **Complete Subpages**: `/our-locations`, `/locations/:slug`, `/menus/:slug` (double-bordered cream parchment menu book with vintage engravings & print/download), `/events`, `/whatsnew` (filterable directory), `/press`, `/ourteam` (regional filter), `/edukhyber`, `/careers`, and `/privacypolicy`.
+## Highlights & Features
 
-## Tech Stack
-
-- **React 18** + **TypeScript** + **Vite 6**
-- **React Router DOM v7**
-- **Framer Motion** (scroll parallax, SVG stroke animations, crossfades, drawers & modals)
-- **Lucide React**
-- Google Fonts: **Marcellus**, **Cormorant Garamond**, **Playfair Display**, **Tenor Sans**
+- **Authentic Columbus Brand Palette**: Obsidian `#000000`, antique-gold `#b67f30` architectural frame & lattice fretwork, emerald-green accents matching the restaurant's tufted velvet booths, and cream `#efe8db` editorial plates.
+- **Full Authentic Menu (`/menus/columbus`)**: Appetizers (Samosa, Pakora, Chana Chaat, Aloo Tikki), House Specialties (Beef & Lamb Nihari, Goat Paya, Haleem), BBQ & Tandoori (Seekh Kebabs, Chapli Kebabs, Chicken Tikka), Karahi & Curries (Chicken/Goat Kadai, Goat Korma, Aloo Keema), Biryani, Fresh Tandoori Naan, Desserts (Gulab Jamun, Rasmalai), Drinks (Mango Lassi), and Catering Trays.
+- **Interactive Experience**: Animated rosette emblem & hero lockup with Urdu title (`درہ خیبر ریسٹورنٹ`), balanced 4-card dining tiles (`Columbus OH`, `BBQ & Tandoor`, `Catering`, `Delivery`), What's New carousel, crossfading Experience tabs, parallax feast collage, Press & Daily Jazba News cards, interactive West Columbus vector street map (`39°57' N · W 83°07'`), and table reservation modal.
+- **Optimizations**:
+  - Progressive JPEG image compression (`6.6 MB` → `2.4 MB`, **64% smaller**) with EXIF stripping
+  - Route-level `React.lazy` + `Suspense` code splitting (`123 kB` gzipped initial bundle; subpages `0.6–2.7 kB` gzipped)
+  - `<link rel="preload" fetchpriority="high">` on hero image & `decoding="async"` on below-fold media
+  - Full Open Graph, Twitter card, and JSON-LD `Restaurant` structured data in `index.html`
 
 ## Development
 
@@ -35,6 +26,4 @@ npm run dev
 npm run build
 ```
 
-## Deployment
-
-Includes `vercel.json` SPA rewrites for seamless deployment to Vercel.
+Includes `vercel.json` SPA rewrites for seamless Vercel deployment.
