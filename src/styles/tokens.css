@@ -1,0 +1,48 @@
+:root {
+  /* Core Palette (faithfully matched to COTE editorial aesthetic) */
+  --bg-obsidian: #000000;
+  --bg-charcoal: #0b0a08;
+  --bg-cream: #efe8db;
+  --bg-parchment: #f1eadf;
+
+  --text-cream: #efe8db;
+  --text-cream-muted: rgba(239, 232, 219, 0.72);
+  --text-dark: #141210;
+  --text-black: #000000;
+
+  --gold: #b67f30;
+  --gold-light: #d29d4b;
+  --gold-bright: #e0b363;
+  --gold-ochre: #825711;
+  --gold-ochre-hover: #9a6918;
+  --gold-dim: rgba(182, 127, 48, 0.35);
+  --gold-subtle: rgba(182, 127, 48, 0.14);
+
+  /* Location Signature Accents */
+  --accent-islamabad: #1e4d2e;
+  --accent-lahore: #ff00a4;
+  --accent-lahore-purple: #aa00bc;
+  --accent-karachi: #9e1b24;
+  --accent-peshawar: #b67f30;
+  --accent-dubai: #174c5c;
+  --accent-london: #8c621c;
+
+  /* Architectural Framing */
+  --frame-inset: 34px;
+  --nav-height: 126px;
+
+  /* Typography */
+  --font-display: 'Marcellus', 'Optima', 'Candara', 'Segoe UI', serif;
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Tenor Sans', 'Optima', 'Candara', sans-serif;
+
+  /* Easing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 991px) {
+  :root {
+    --frame-inset: 0px;
+    --nav-height: 76px;
+  }
+}
