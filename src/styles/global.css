@@ -48,7 +48,7 @@ body {
   color: var(--text-cream);
   font-family: var(--font-display);
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 
@@ -56,7 +56,7 @@ body {
   position: relative;
   min-height: 100vh;
   background: var(--bg-obsidian);
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 
