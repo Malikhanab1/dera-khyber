@@ -690,3 +690,92 @@ img {
   border: 1px solid rgba(182, 127, 48, 0.55);
   pointer-events: none;
 }
+
+/* Real Obsidian-and-Gold Interactive Leaflet Map Styling */
+.dk-gold-map-tiles {
+  filter: invert(1) hue-rotate(192deg) sepia(0.72) saturate(1.38) brightness(0.84) contrast(1.16);
+}
+
+.dk-sat-map-tiles {
+  filter: brightness(0.92) contrast(1.06) saturate(1.08);
+}
+
+.dk-map-shell .leaflet-control-attribution {
+  background: rgba(0, 0, 0, 0.78) !important;
+  color: rgba(239, 232, 219, 0.55) !important;
+  font-size: 9px !important;
+}
+.dk-map-shell .leaflet-control-attribution a {
+  color: #b67f30 !important;
+}
+
+.dk-map-pin-wrapper {
+  background: none !important;
+  border: none !important;
+}
+
+.dk-map-pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.dk-map-pin__circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #000;
+  border: 1.5px solid #d29d4b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(182, 127, 48, 0.8), 0 0 12px var(--pin-accent, #1e4d2e);
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes dkPinPulse {
+  0% { transform: scale(0.8); opacity: 0.85; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.dk-map-pin__pulse {
+  position: absolute;
+  top: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid #d29d4b;
+  animation: dkPinPulse 2.4s ease-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dk-map-pin__label {
+  background: rgba(0, 0, 0, 0.94);
+  border: 1px solid #d29d4b;
+  color: #efe8db;
+  font-family: 'Marcellus', serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+}
+
+.dk-map-popup .leaflet-popup-content-wrapper {
+  background: rgba(5, 4, 3, 0.96);
+  border: 1px solid #b67f30;
+  border-radius: 0;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+}
+.dk-map-popup .leaflet-popup-tip {
+  background: rgba(5, 4, 3, 0.96);
+  border: 1px solid #b67f30;
+}
+.dk-map-popup .leaflet-popup-close-button {
+  color: #d29d4b !important;
+}

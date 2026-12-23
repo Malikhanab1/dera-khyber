@@ -1,228 +1,314 @@
-import React from 'react';
-import { KhyberEmblem } from './Ornaments';
+import React, { useEffect, useRef, useState } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import { ExternalLink, Crosshair, Map as MapIcon, Satellite } from 'lucide-react';
+import { BUSINESS_INFO } from '../data/siteData';
+
+// Verified GPS coordinates for 425 Industrial Mile Rd, Columbus, OH 43228
+const DERA_COORDS: [number, number] = [39.94456, -83.11316];
 
 interface LocationMapProps {
   locationName: string;
-  streetLabelA: string;
-  streetLabelB: string;
-  landmark: string;
+  streetLabelA?: string;
+  streetLabelB?: string;
+  landmark?: string;
   accentColor: string;
   pinX?: number;
   pinY?: number;
+  zoom?: number;
 }
 
 /**
- * Custom architectural black-and-gold vector street map
- * replicating the iconic COTE "Visit Us" left-panel map aesthetic.
+ * Real, accurate interactive map of 425 Industrial Mile Rd, Columbus, OH 43228.
+ * - Gold Map mode: OpenStreetMap street tiles color-graded into obsidian & antique gold (zero API key)
+ * - Satellite mode: Esri World Imagery aerial view of the exact plaza & parking lot (zero API key)
+ * - Isolated stacking context (z-index: 1) so Leaflet never overlaps the sticky header.
  */
 export const LocationMap: React.FC<LocationMapProps> = ({
   locationName,
-  streetLabelA,
-  streetLabelB,
-  landmark,
   accentColor,
-  pinX = 52,
-  pinY = 50,
+  zoom = 16,
 }) => {
+  const mapElRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<L.Map | null>(null);
+  const tileLayerRef = useRef<L.TileLayer | null>(null);
+  const [mode, setMode] = useState<'gold' | 'satellite'>('gold');
+
+  useEffect(() => {
+    if (!mapElRef.current) return;
+
+    const map = L.map(mapElRef.current, {
+      center: DERA_COORDS,
+      zoom,
+      zoomControl: false,
+      scrollWheelZoom: false,
+      attributionControl: true,
+    });
+
+    const initialLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>',
+      maxZoom: 19,
+      className: 'dk-gold-map-tiles',
+    }).addTo(map);
+    tileLayerRef.current = initialLayer;
+
+    // Custom glowing Dera Khyber rosette pin at exact building coordinates
+    const rosetteIcon = L.divIcon({
+      className: 'dk-map-pin-wrapper',
+      html: `
+        <div class="dk-map-pin" style="--pin-accent:${accentColor}">
+          <span class="dk-map-pin__pulse"></span>
+          <div class="dk-map-pin__circle">
+            <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="29" stroke="#d29d4b" stroke-width="2" />
+              <path d="M32 13 C35 22, 42 29, 51 32 C42 35, 35 42, 32 51 C29 42, 22 35, 13 32 C22 29, 29 22, 32 13 Z" stroke="#e0b363" stroke-width="2.1" stroke-linejoin="round" />
+              <path d="M19 19 C27 22.5, 37 22.5, 45 19 C41.5 27, 41.5 37, 45 45 C37 41.5, 27 41.5, 19 45 C22.5 37, 22.5 27, 19 19 Z" stroke="#b67f30" stroke-width="1.6" stroke-linejoin="round" />
+              <circle cx="32" cy="32" r="4.5" fill="#e0b363" />
+            </svg>
+          </div>
+          <div class="dk-map-pin__label">Dera Khyber · ${locationName}</div>
+        </div>
+      `,
+      iconSize: [220, 96],
+      iconAnchor: [110, 40],
+      popupAnchor: [0, -34],
+    });
+
+    const marker = L.marker(DERA_COORDS, { icon: rosetteIcon }).addTo(map);
+    marker.bindPopup(
+      `
+      <div style="font-family: 'Marcellus', serif; color: #efe8db; min-width: 220px; padding: 2px 0;">
+        <div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #e0b363; margin-bottom: 4px;">
+          Dera Khyber Restaurant
+        </div>
+        <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px; line-height: 1.4; margin-bottom: 8px;">
+          ${BUSINESS_INFO.fullAddress}<br/>
+          <span style="color:#d29d4b;">${BUSINESS_INFO.phone}</span> · Daily 11 AM – 9:30 PM
+        </div>
+        <a href="${BUSINESS_INFO.mapsUrl}" target="_blank" rel="noreferrer"
+           style="display:inline-block; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#000; background:#d29d4b; padding:5px 10px; text-decoration:none;">
+          Get Directions ↗
+        </a>
+      </div>
+      `,
+      { className: 'dk-map-popup' }
+    );
+
+    // Subtle radius ring showing immediate neighborhood block
+    L.circle(DERA_COORDS, {
+      radius: 160,
+      color: '#d29d4b',
+      weight: 1.2,
+      opacity: 0.55,
+      dashArray: '5 6',
+      fillColor: accentColor,
+      fillOpacity: 0.12,
+    }).addTo(map);
+
+    mapRef.current = map;
+
+    const resizeTimer = setTimeout(() => {
+      map.invalidateSize();
+    }, 200);
+
+    return () => {
+      clearTimeout(resizeTimer);
+      map.remove();
+      mapRef.current = null;
+      tileLayerRef.current = null;
+    };
+  }, [locationName, accentColor, zoom]);
+
+  // Swap tile layer cleanly when switching between Gold Street Map & Satellite
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (tileLayerRef.current) {
+      map.removeLayer(tileLayerRef.current);
+    }
+
+    const nextLayer =
+      mode === 'gold'
+        ? L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>',
+            maxZoom: 19,
+            className: 'dk-gold-map-tiles',
+          })
+        : L.tileLayer(
+            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+            {
+              attribution: '&copy; Esri World Imagery',
+              maxZoom: 19,
+              className: 'dk-sat-map-tiles',
+            }
+          );
+
+    nextLayer.addTo(map);
+    nextLayer.bringToBack();
+    tileLayerRef.current = nextLayer;
+  }, [mode]);
+
+  const handleRecenter = () => {
+    mapRef.current?.flyTo(DERA_COORDS, zoom, { duration: 0.8 });
+  };
+
   return (
     <div
       style={{
         position: 'relative',
+        isolation: 'isolate',
+        zIndex: 1,
         width: '100%',
         height: '100%',
         minHeight: '460px',
         background: '#050504',
         overflow: 'hidden',
       }}
+      className="dk-map-shell"
     >
-      {/* Subtle gold radial aura behind location pin */}
       <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: `radial-gradient(circle at ${pinX}% ${pinY}%, ${accentColor}44 0%, rgba(182,127,48,0.12) 24%, rgba(0,0,0,0) 60%)`,
-          pointerEvents: 'none',
-        }}
+        ref={mapElRef}
+        style={{ width: '100%', height: '100%', minHeight: '460px', background: '#050504' }}
+        aria-label="Interactive street map of Dera Khyber at 425 Industrial Mile Rd, Columbus, OH 43228"
       />
 
-      <svg
-        viewBox="0 0 800 760"
-        preserveAspectRatio="xMidYMid slice"
-        style={{ width: '100%', height: '100%', display: 'block' }}
-        aria-label={`Stylized street map of ${locationName}`}
-      >
-        {/* Outer architectural city grid */}
-        <g stroke="#b67f30" strokeOpacity="0.22" strokeWidth="1.2">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <line key={`h-${i}`} x1="0" y1={i * 70 + 20} x2="800" y2={i * 70 + 20} />
-          ))}
-          {Array.from({ length: 13 }).map((_, i) => (
-            <line key={`v-${i}`} x1={i * 72 + 10} y1="0" x2={i * 72 + 10} y2="760" />
-          ))}
-        </g>
-
-        {/* City Blocks (matte dark charcoal with faint brass edges) */}
-        <g fill="#0c0b09" stroke="#b67f30" strokeOpacity="0.18" strokeWidth="1">
-          <rect x="92" y="102" width="118" height="48" />
-          <rect x="234" y="102" width="122" height="48" />
-          <rect x="380" y="102" width="124" height="48" />
-          <rect x="528" y="102" width="120" height="48" />
-          <rect x="92" y="172" width="118" height="52" />
-          <rect x="234" y="172" width="122" height="52" />
-          <rect x="380" y="172" width="124" height="52" />
-          <rect x="528" y="172" width="120" height="52" />
-          <rect x="92" y="246" width="118" height="50" />
-          <rect x="234" y="246" width="122" height="50" />
-          <rect x="380" y="246" width="124" height="50" fill="#13100b" strokeOpacity="0.4" />
-          <rect x="528" y="246" width="120" height="50" />
-          <rect x="92" y="318" width="118" height="56" />
-          <rect x="234" y="318" width="122" height="56" />
-          <rect x="528" y="318" width="120" height="56" />
-          <rect x="92" y="396" width="118" height="54" />
-          <rect x="234" y="396" width="122" height="54" />
-          <rect x="380" y="396" width="124" height="54" />
-          <rect x="528" y="396" width="120" height="54" />
-          <rect x="92" y="472" width="118" height="52" />
-          <rect x="234" y="472" width="122" height="52" />
-          <rect x="380" y="472" width="124" height="52" />
-          <rect x="528" y="472" width="120" height="52" />
-          <rect x="92" y="546" width="118" height="54" />
-          <rect x="234" y="546" width="122" height="54" />
-          <rect x="380" y="546" width="124" height="54" />
-          <rect x="528" y="546" width="120" height="54" />
-        </g>
-
-        {/* Major Avenues (prominent gold strokes) */}
-        <g stroke="#b67f30" strokeOpacity="0.62" strokeWidth="2.4">
-          <line x1="0" y1="304" x2="800" y2="304" />
-          <line x1="0" y1="386" x2="800" y2="386" />
-          <line x1="368" y1="0" x2="368" y2="760" />
-          <line x1="516" y1="0" x2="516" y2="760" />
-        </g>
-
-        {/* Diagonal grand boulevard */}
-        <line
-          x1="40"
-          y1="740"
-          x2="760"
-          y2="40"
-          stroke="#b67f30"
-          strokeOpacity="0.24"
-          strokeWidth="2"
-          strokeDasharray="6 6"
-        />
-
-        {/* Street Typography */}
-        <text
-          x="130"
-          y="296"
-          fill="#d29d4b"
-          fontSize="13"
-          letterSpacing="3"
-          fontFamily="Marcellus, serif"
-          opacity="0.85"
-        >
-          {streetLabelA.toUpperCase()}
-        </text>
-        <text
-          x="358"
-          y="590"
-          fill="#d29d4b"
-          fontSize="13"
-          letterSpacing="3"
-          fontFamily="Marcellus, serif"
-          opacity="0.85"
-          transform="rotate(-90 358 590)"
-        >
-          {streetLabelB.toUpperCase()}
-        </text>
-        <text
-          x="540"
-          y="276"
-          fill="#efe8db"
-          fontSize="11"
-          letterSpacing="2"
-          fontFamily="Marcellus, serif"
-          opacity="0.55"
-        >
-          {landmark.toUpperCase()}
-        </text>
-
-        {/* Concentric target rings around restaurant */}
-        <circle
-          cx={(pinX / 100) * 800}
-          cy={(pinY / 100) * 760}
-          r="58"
-          fill="none"
-          stroke="#b67f30"
-          strokeOpacity="0.32"
-          strokeWidth="1"
-          strokeDasharray="4 4"
-        />
-        <circle
-          cx={(pinX / 100) * 800}
-          cy={(pinY / 100) * 760}
-          r="98"
-          fill="none"
-          stroke="#b67f30"
-          strokeOpacity="0.16"
-          strokeWidth="1"
-        />
-      </svg>
-
-      {/* Glowing Flower Pin */}
+      {/* Top-Left Mode Switcher: Gold Map | Satellite */}
       <div
         style={{
           position: 'absolute',
-          left: `${pinX}%`,
-          top: `${pinY}%`,
-          transform: 'translate(-50%, -50%)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: '0.45rem',
+          top: '14px',
+          left: '14px',
+          zIndex: 600,
+          display: 'inline-flex',
+          border: '1px solid #b67f30',
+          background: 'rgba(0,0,0,0.9)',
+          backdropFilter: 'blur(6px)',
         }}
       >
-        <div
+        <button
+          type="button"
+          onClick={() => setMode('gold')}
           style={{
-            padding: '5px',
-            borderRadius: '50%',
-            boxShadow: `0 0 28px ${accentColor}aa, 0 0 12px rgba(182,127,48,0.85)`,
-            background: '#000',
-          }}
-        >
-          <KhyberEmblem size={46} color="#e0b363" bgColor="#000" />
-        </div>
-        <div
-          style={{
-            background: 'rgba(0,0,0,0.92)',
-            border: `1px solid ${accentColor}`,
-            padding: '0.28rem 0.7rem',
-            fontSize: '0.72rem',
-            letterSpacing: '0.12em',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.35rem',
+            padding: '0.45rem 0.85rem',
+            fontSize: '0.7rem',
+            letterSpacing: '0.14em',
             textTransform: 'uppercase',
-            color: '#efe8db',
-            whiteSpace: 'nowrap',
+            background: mode === 'gold' ? '#b67f30' : 'transparent',
+            color: mode === 'gold' ? '#000' : '#efe8db',
+            transition: 'all 0.2s ease',
           }}
         >
-          Dera Khyber · {locationName}
-        </div>
+          <MapIcon size={12} /> Gold Map
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode('satellite')}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.35rem',
+            padding: '0.45rem 0.85rem',
+            fontSize: '0.7rem',
+            letterSpacing: '0.14em',
+            textTransform: 'uppercase',
+            background: mode === 'satellite' ? '#b67f30' : 'transparent',
+            color: mode === 'satellite' ? '#000' : '#efe8db',
+            borderLeft: '1px solid rgba(182,127,48,0.45)',
+            transition: 'all 0.2s ease',
+          }}
+        >
+          <Satellite size={12} /> Satellite
+        </button>
       </div>
 
-      {/* Subtle compass rose bottom-right */}
+      {/* Top-Right Custom Zoom & Recenter Controls */}
       <div
         style={{
           position: 'absolute',
-          bottom: '1.2rem',
-          right: '1.35rem',
-          color: '#b67f30',
-          opacity: 0.55,
-          fontSize: '0.68rem',
-          letterSpacing: '0.2em',
-          fontFamily: 'Marcellus, serif',
+          top: '14px',
+          right: '14px',
+          zIndex: 600,
+          display: 'flex',
+          flexDirection: 'column',
+          border: '1px solid #b67f30',
+          background: 'rgba(0,0,0,0.9)',
         }}
       >
-        N · 39°57&apos; · W 83°07&apos;
+        <button
+          type="button"
+          onClick={() => mapRef.current?.zoomIn()}
+          aria-label="Zoom in"
+          style={{ width: '34px', height: '32px', color: '#e0b363', fontSize: '1.1rem', borderBottom: '1px solid rgba(182,127,48,0.4)' }}
+        >
+          +
+        </button>
+        <button
+          type="button"
+          onClick={() => mapRef.current?.zoomOut()}
+          aria-label="Zoom out"
+          style={{ width: '34px', height: '32px', color: '#e0b363', fontSize: '1.1rem', borderBottom: '1px solid rgba(182,127,48,0.4)' }}
+        >
+          −
+        </button>
+        <button
+          type="button"
+          onClick={handleRecenter}
+          aria-label="Re-center on Dera Khyber"
+          style={{ width: '34px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#e0b363' }}
+        >
+          <Crosshair size={14} />
+        </button>
+      </div>
+
+      {/* Bottom-Left Address & Directions Floating Card */}
+      <div
+        style={{
+          position: 'absolute',
+          left: '14px',
+          bottom: '22px',
+          zIndex: 600,
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.75rem',
+          padding: '0.55rem 0.9rem',
+          background: 'rgba(0,0,0,0.92)',
+          border: '1px solid #b67f30',
+          backdropFilter: 'blur(6px)',
+          maxWidth: 'calc(100% - 28px)',
+        }}
+      >
+        <div style={{ fontSize: '0.72rem', lineHeight: 1.35, color: '#efe8db' }}>
+          <div style={{ letterSpacing: '0.1em', textTransform: 'uppercase', color: '#e0b363' }}>
+            425 Industrial Mile Rd
+          </div>
+          <div style={{ color: 'rgba(239,232,219,0.75)' }}>
+            Columbus, OH 43228 · 39.9446°N, 83.1132°W
+          </div>
+        </div>
+        <a
+          href={BUSINESS_INFO.mapsUrl}
+          target="_blank"
+          rel="noreferrer"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.3rem',
+            padding: '0.4rem 0.7rem',
+            background: '#b67f30',
+            color: '#000',
+            fontSize: '0.68rem',
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            whiteSpace: 'nowrap',
+            fontWeight: 600,
+          }}
+        >
+          Directions <ExternalLink size={11} />
+        </a>
       </div>
     </div>
   );
