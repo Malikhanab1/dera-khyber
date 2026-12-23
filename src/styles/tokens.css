@@ -18,14 +18,11 @@
   --gold-dim: rgba(182, 127, 48, 0.35);
   --gold-subtle: rgba(182, 127, 48, 0.14);
 
-  /* Location Signature Accents */
-  --accent-islamabad: #1e4d2e;
-  --accent-lahore: #ff00a4;
-  --accent-lahore-purple: #aa00bc;
-  --accent-karachi: #9e1b24;
-  --accent-peshawar: #b67f30;
-  --accent-dubai: #174c5c;
-  --accent-london: #8c621c;
+  /* Dera Khyber Columbus Signature Accents (Emerald booths & gold wood slats) */
+  --accent-emerald: #1e4d2e;
+  --accent-gold: #b67f30;
+  --accent-crimson: #9e1b24;
+  --accent-teal: #1c6d86;
 
   /* Architectural Framing */
   --frame-inset: 34px;
