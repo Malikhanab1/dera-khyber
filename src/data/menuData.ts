@@ -66,8 +66,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         items: [
           {
             name: 'Beef Nihari',
-            price: '$18.99',
-            description: 'Traditional slow-simmered beef shank curry topped with ginger, cilantro, and lime.',
+            price: '$17.99',
+            description: 'Traditional slow-simmered beef shank curry topped with ginger, cilantro, and lemon.',
           },
           {
             name: 'Lamb Nihari',
@@ -88,67 +88,67 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'bbq-tandoor',
-        title: 'BBQ & Tandoori',
+        title: 'Grill & BBQ',
         engraving: 'grill',
         callout: {
-          name: 'Seekh & Chapli Kebab Platters',
-          price: '$16.99',
-          badge: 'Charcoal Favorite',
+          name: 'Mixed Grill Platter',
+          price: '$19.99',
+          badge: 'House Favorite',
           description:
-            'Hand-shaped Beef, Lamb, or Chicken Seekh Kebabs and crispy spiced Chapli Kebabs grilled fresh to order and served with fragrant rice.',
+            'Our signature sizzling assortment of Chicken Tikka, Chicken Boti, and Seekh Kebab grilled fresh to order for authentic smoky flavor.',
         },
         items: [
           {
-            name: 'Chicken or Beef Kebab (2 pcs) w/ Rice',
-            price: '$16.99',
-            description: 'Juicy skewered seekh kebabs seasoned with fresh herbs and grilled over high heat.',
+            name: 'Chicken Tikka',
+            price: '$14.99',
+            description: 'Charred red-marinated tandoori chicken tikka kissed by open heat.',
           },
           {
-            name: 'Chicken Tikka & Rice',
-            price: '$16.99',
-            description: 'Charred red-marinated tandoori chicken tikka plated over spiced basmati rice.',
+            name: 'Chicken Boti',
+            price: '$15.99',
+            description: 'Tender boneless chicken cubes marinated in aromatic desi spices and char-grilled.',
           },
           {
-            name: 'Chapli Kebab',
-            price: 'Ask',
-            description: 'Authentic Peshawari-style spiced minced meat patty seared crisp and juicy.',
+            name: 'Seekh Kebab',
+            price: '$15.99',
+            description: 'Juicy hand-shaped skewered kebabs seasoned with fresh herbs and grilled to order.',
           },
           {
-            name: 'Lamb Seekh Kebab',
-            price: 'Ask',
-            description: 'Aromatic minced lamb skewers blended with coriander, ginger, and green chili.',
+            name: 'Mixed Grill',
+            price: '$19.99',
+            description: 'Generous combination platter showcasing our best charcoal skewers.',
           },
         ],
       },
       {
         id: 'karahi-entrees',
-        title: 'Karahi & Curries',
+        title: 'Curries & Karahi',
         engraving: 'chop',
         items: [
           {
-            name: 'Chicken Kadai / Karahi',
-            price: '$14.99',
-            description: 'Wok-seared chicken simmered with fresh tomatoes, green chili, ginger, and crushed coriander.',
-          },
-          {
-            name: 'Goat Kadai / Karahi',
-            price: '$17.99',
-            description: 'Bone-in goat cooked traditionally in a blazing iron kadai garnished with cilantro and ginger.',
-          },
-          {
-            name: 'Goat Korma',
-            price: '$17.99',
-            description: 'Silky slow-braised goat curry steeped in toasted whole spices and caramelized onion.',
-          },
-          {
-            name: 'Aloo Keema',
+            name: 'Chicken Karahi',
             price: '$16.99',
-            description: 'Savory minced beef simmered with tender potatoes, ginger, and warming masala.',
+            description: 'Wok-seared chicken simmered with fresh tomatoes, green chili, ginger, and cilantro.',
           },
           {
-            name: 'Chicken Tikka Masala',
-            price: 'Ask',
-            description: 'Charred tandoori chicken folded into a rich, velvety spiced tomato cream sauce.',
+            name: 'Lamb Karahi',
+            price: '$18.99',
+            description: 'Tender bone-in lamb cooked traditionally in an iron karahi with bold aromatic spices.',
+          },
+          {
+            name: 'Chicken Qorma',
+            price: '$15.99',
+            description: 'Silky slow-braised curry steeped in toasted whole spices and caramelized onion.',
+          },
+          {
+            name: 'Beef Nihari',
+            price: '$17.99',
+            description: 'Rich bone-in beef gravy crowned with fresh julienned ginger, cilantro, and lemon.',
+          },
+          {
+            name: 'Goat Korma / Aloo Keema',
+            price: '$16.99 – $17.99',
+            description: 'Traditional homestyle classics prepared fresh daily.',
           },
         ],
       },
@@ -158,17 +158,17 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         engraving: 'handi',
         items: [
           {
-            name: 'Goat Biryani',
-            price: 'Market',
-            description: 'Fragrant long-grain basmati layered with tender spiced goat, herbs, and saffron aroma.',
+            name: 'Mutton Biryani',
+            price: 'Ask',
+            description: 'Fragrant long-grain basmati layered with tender spiced mutton and herbs.',
           },
           {
             name: 'Chicken Biryani',
             price: '$16.99',
-            description: 'Classic aromatic Pakistani biryani steamed with juicy bone-in chicken and warm spices.',
+            description: 'Classic aromatic Pakistani biryani steamed with juicy chicken and warm spices.',
           },
           {
-            name: 'Plain Pulao Rice',
+            name: 'Pulao Rice',
             price: '$5.99',
             description: 'Fluffy, delicately spiced basmati rice — the perfect companion to curries and BBQ.',
           },
@@ -176,9 +176,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'breads',
-        title: 'Fresh Tandoori Naan',
+        title: 'Fresh Tandoori Breads',
         engraving: 'grill',
         items: [
+          {
+            name: 'Roti',
+            price: '$1.99',
+            description: 'Traditional whole-wheat flatbread baked fresh to order.',
+          },
           {
             name: 'Plain Naan',
             price: '$1.79 – $2.49',
