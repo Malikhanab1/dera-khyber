@@ -303,7 +303,7 @@ export const HeroSection: React.FC = () => {
                       textShadow: '0 2px 18px rgba(0,0,0,0.92)',
                     }}
                   >
-                    Columbus, OH · Pakistani &amp; Indian Cuisine
+                    A taste of tradition, made royal · Columbus, OH
                   </span>
                   <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#d29d4b', boxShadow: '0 0 10px #b67f30' }} />
                 </div>
