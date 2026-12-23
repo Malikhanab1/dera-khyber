@@ -44,7 +44,7 @@ export const EventsPage: React.FC = () => {
             <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.22rem', color: 'var(--text-cream-muted)', margin: '0 auto 2.2rem', maxWidth: '600px' }}>
               Curated multi-course charcoal feasts, private vaults, and effortless hospitality for intimate milestones or full buyouts.
             </p>
-            <Link to="/menus/islamabad" className="btn-cream">
+            <Link to="/menus/columbus" className="btn-cream">
               Explore Event Menus
             </Link>
           </div>

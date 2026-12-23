@@ -12,7 +12,7 @@ interface LocationDetailPageProps {
 }
 
 export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ onOpenReserve }) => {
-  const { slug = 'islamabad' } = useParams();
+  const { slug = 'columbus' } = useParams();
   const loc = LOCATIONS.find((l) => l.slug === slug) || LOCATIONS[0];
 
   const [spaceIdx, setSpaceIdx] = useState(0);

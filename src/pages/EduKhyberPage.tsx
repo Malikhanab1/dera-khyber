@@ -11,13 +11,13 @@ export const EduKhyberPage: React.FC = () => {
             <KhyberEmblem size={64} color="#b67f30" bgColor="#000" animated />
           </div>
           <span style={{ fontSize: '0.82rem', letterSpacing: '0.26em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>
-            Fire, Salt &amp; Breed Encyclopedia
+            Authentic Flavors · Columbus, OH
           </span>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.8rem, 5.5vw, 4.8rem)', margin: '0.6rem 0 1.2rem', fontWeight: 400 }}>
-            EduKhyber
+            Dish Guide
           </h1>
           <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.26rem', color: 'var(--text-cream-muted)', maxWidth: '680px', margin: '0 auto' }}>
-            Our open notebook on Khewra Himalayan salt aging, white cedar ember temperatures, rare highland breeds, and ancestral Pashtun grill craft.
+            Explore the heritage behind our slow-simmered Beef &amp; Lamb Nihari, blazing Kadai curries, smoky Seekh &amp; Chapli Kebabs, and fresh clay-oven naan.
           </p>
         </div>
       </section>

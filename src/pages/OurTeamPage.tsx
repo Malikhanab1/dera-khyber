@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { TEAM_MEMBERS } from '../data/siteData';
 
-const REGIONS = ['FULL TEAM', 'Executive', 'Islamabad', 'Peshawar', 'Lahore', 'Karachi', 'Dubai'];
+const REGIONS = ['FULL TEAM', 'Leadership', 'Kitchen', 'Tandoor & BBQ', 'Hospitality'];
 
 export const OurTeamPage: React.FC = () => {
   const [region, setRegion] = useState('FULL TEAM');

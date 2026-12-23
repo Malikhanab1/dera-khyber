@@ -32,6 +32,24 @@ export const PressPage: React.FC = () => {
                 <p style={{ fontFamily: 'var(--font-serif)', fontSize: '0.95rem', color: '#3b3328', margin: 0, lineHeight: 1.45 }}>
                   {article.excerpt}
                 </p>
+                {article.url && (
+                  <a
+                    href={article.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{
+                      fontSize: '0.78rem',
+                      letterSpacing: '0.14em',
+                      textTransform: 'uppercase',
+                      color: '#6b470c',
+                      textDecoration: 'underline',
+                      textUnderlineOffset: '4px',
+                      marginTop: '0.3rem',
+                    }}
+                  >
+                    Watch Feature Video
+                  </a>
+                )}
               </div>
             </article>
           ))}

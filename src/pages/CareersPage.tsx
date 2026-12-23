@@ -2,12 +2,11 @@ import React, { useState } from 'react';
 import { Check } from 'lucide-react';
 
 const OPEN_ROLES = [
-  { role: 'Executive Grill Master (Ustad)', city: 'Islamabad', type: 'Full-Time' },
-  { role: 'Sous Chef — Dry-Aging Vault', city: 'Dubai DIFC', type: 'Full-Time' },
-  { role: 'Beverage & Tea Sommelier', city: 'Tahkhana', type: 'Full-Time' },
-  { role: 'Maître d’ & Guest Relations', city: 'Lahore', type: 'Full-Time' },
-  { role: 'Private Events Concierge', city: 'Karachi', type: 'Full-Time' },
-  { role: 'Hearth Pitmaster', city: 'Peshawar', type: 'Full-Time' },
+  { role: 'Tandoor & Naan Chef', city: 'Columbus, OH · 43228', type: 'Full-Time' },
+  { role: 'BBQ & Grill Cook (Seekh / Chapli)', city: 'Columbus, OH · 43228', type: 'Full-Time' },
+  { role: 'Curry & Karahi Line Cook', city: 'Columbus, OH · 43228', type: 'Full-Time' },
+  { role: 'Server & Guest Host', city: 'Columbus, OH · 43228', type: 'Part-Time / Full-Time' },
+  { role: 'Catering Prep Assistant', city: 'Columbus, OH · 43228', type: 'Part-Time' },
 ];
 
 export const CareersPage: React.FC = () => {

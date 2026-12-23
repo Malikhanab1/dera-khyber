@@ -6,7 +6,7 @@ import { MENU_CATEGORIES } from '../data/menuData';
 import { KhyberEmblem, MenuEngraving, DottedEmblemDivider } from '../components/Ornaments';
 
 export const MenusPage: React.FC = () => {
-  const { slug = 'islamabad' } = useParams();
+  const { slug = 'columbus' } = useParams();
   const activeLoc = LOCATIONS.find((l) => l.slug === slug) || LOCATIONS[0];
   const [activeCategoryId, setActiveCategoryId] = useState(MENU_CATEGORIES[0].id);
 

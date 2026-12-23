@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { WHATS_NEW_ITEMS } from '../data/siteData';
 
 const CATEGORIES = ['ALL EVENTS', 'Menus', 'Events', 'Milestones', 'Holidays'];
-const CITIES = ['ALL LOCATIONS', 'Islamabad', 'Lahore', 'Peshawar', 'Karachi', 'Dubai'];
+const CITIES = ['ALL LOCATIONS', 'Columbus, OH'];
 
 export const WhatsNewPage: React.FC = () => {
   const [catFilter, setCatFilter] = useState('ALL EVENTS');

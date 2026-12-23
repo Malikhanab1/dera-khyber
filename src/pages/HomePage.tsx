@@ -25,22 +25,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenReserve }) => {
       <ExperienceTabsSection />
       <NewsletterSection />
       <SplitFeatureSection
-        title="Careers"
-        description="Passionate about live fire, rare cuts, and legendary hospitality? Join the craftsmen, chefs, and storytellers building Pakistan’s most iconic steakhouse collective."
+        title="Now Open in Columbus"
+        description="Step inside our emerald-green velvet booths on Industrial Mile Rd — serving traditional Pakistani & Indian favorites, fresh tandoori naan, and warm family hospitality every day from 11:00 AM to 9:30 PM."
         image="/images/careers-team.jpg"
-        imageAlt="Dera Khyber hospitality team celebrating together"
+        imageAlt="Dera Khyber Columbus hospitality team"
         buttons={[
-          { label: 'Join Our Team', to: '/careers' },
-          { label: 'Meet Our Family', to: '/ourteam' },
+          { label: 'Explore Full Menu', to: '/menus/columbus' },
+          { label: 'Meet Our Team', to: '/ourteam' },
         ]}
       />
       <SplitFeatureSection
-        title="Private & Group Dining"
-        description="From intimate anniversary feasts in the Margalla Vault to milestone celebrations in our Royal Hujra, elevate every gathering around the glowing hearth."
+        title="Catering & Group Dining"
+        description="Hosting a family celebration, wedding, Eid dinner, or office lunch in Columbus? Order fresh catering trays of Chicken Karahi, Goat Biryani, BBQ skewers, appetizers, and naan."
         image="/images/private-dining.jpg"
-        imageAlt="Guests toasting over a brass charcoal tabletop grill in private dining"
+        imageAlt="Dera Khyber catering trays and family celebration table"
         reverse
-        buttons={[{ label: 'Book an Event', to: '/events' }]}
+        buttons={[{ label: 'Order Catering', to: '/events' }]}
       />
       <FeastParallaxSection />
       <PressGridSection />

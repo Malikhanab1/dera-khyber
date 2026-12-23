@@ -22,9 +22,9 @@ export const LocationsHubPage: React.FC<LocationsHubPageProps> = ({ onOpenReserv
             Our Locations
           </h1>
           <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.22rem', color: 'var(--text-cream-muted)', maxWidth: '640px', margin: '0 auto 2rem' }}>
-            Choose your sanctuary and reserve a glowing brass charcoal table across Pakistan and Dubai.
+            Choose your sanctuary and reserve a table at 425 Industrial Mile Rd, Columbus, OH 43228.
           </p>
-          <button type="button" onClick={() => onOpenReserve('islamabad')} className="btn-cream">
+          <button type="button" onClick={() => onOpenReserve('columbus')} className="btn-cream">
             Quick Reserve a Table
           </button>
         </div>

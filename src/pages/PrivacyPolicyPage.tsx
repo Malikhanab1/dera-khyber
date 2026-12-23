@@ -15,7 +15,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             Information shared during booking inquiries — such as your name, preferred location, party size, and contact details — is used solely to coordinate your dining experience and private events.
           </p>
           <p>
-            We never sell guest contact information to third parties. You may unsubscribe from seasonal announcements at any time or contact privacy@derakhyber.com with any request.
+            We never sell guest contact information to third parties. You may unsubscribe from seasonal announcements at any time or contact privacy@derakhybercolumbus.com or (614) 275-2022 with any request.
           </p>
         </div>
       </div>
