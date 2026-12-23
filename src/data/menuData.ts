@@ -23,314 +23,256 @@ export interface MenuCategory {
 export const MENU_CATEGORIES: MenuCategory[] = [
   {
     id: 'dinner',
-    label: 'DINNER',
+    label: 'FULL MENU',
     sections: [
       {
-        id: 'jewels-of-the-sea',
-        title: 'Jewels of the Sea',
+        id: 'appetizers',
+        title: 'Appetizers',
+        engraving: 'handi',
+        items: [
+          {
+            name: 'Samosa (2 pcs)',
+            price: 'Ask',
+            description: 'Crispy golden pastry triangles stuffed with spiced savory filling, served with chutney.',
+          },
+          {
+            name: 'Pakora',
+            price: 'Ask',
+            description: 'Traditional crispy chickpea-battered fritters lightly spiced and fried golden.',
+          },
+          {
+            name: 'Chana Chaat',
+            price: 'Ask',
+            description: 'Tangy, bright spiced chickpea salad tossed with herbs, onions, and house chutneys.',
+          },
+          {
+            name: 'Aloo Tikki (2 pcs)',
+            price: 'Ask',
+            description: 'Crisp griddled spiced potato patties garnished fresh and served warm.',
+          },
+        ],
+      },
+      {
+        id: 'specialties',
+        title: 'House Specialties',
+        engraving: 'handi',
+        callout: {
+          name: 'Beef & Lamb Nihari',
+          price: '$18.99 – $19.99',
+          badge: 'Guest Favorite',
+          description:
+            'Slow-cooked, richly spiced bone-in beef or lamb stew simmered for hours until fork-tender, garnished with fresh cilantro and julienned ginger.',
+        },
+        items: [
+          {
+            name: 'Beef Nihari',
+            price: '$18.99',
+            description: 'Traditional slow-simmered beef shank curry topped with ginger, cilantro, and lime.',
+          },
+          {
+            name: 'Lamb Nihari',
+            price: '$19.99',
+            description: 'Deeply aromatic lamb nihari slow-braised in heirloom spices until tender.',
+          },
+          {
+            name: 'Goat Paya',
+            price: '$11.99',
+            description: 'Classic comfort broth simmered slowly with warming spices and herbs.',
+          },
+          {
+            name: 'Mutton / Chicken Haleem',
+            price: '$14.99 – $19.99',
+            description: 'Velvety slow-beaten wheat, lentils, and spiced meat finished with crispy onions and ginger.',
+          },
+        ],
+      },
+      {
+        id: 'bbq-tandoor',
+        title: 'BBQ & Tandoori',
+        engraving: 'grill',
+        callout: {
+          name: 'Seekh & Chapli Kebab Platters',
+          price: '$16.99',
+          badge: 'Charcoal Favorite',
+          description:
+            'Hand-shaped Beef, Lamb, or Chicken Seekh Kebabs and crispy spiced Chapli Kebabs grilled fresh to order and served with fragrant rice.',
+        },
+        items: [
+          {
+            name: 'Chicken or Beef Kebab (2 pcs) w/ Rice',
+            price: '$16.99',
+            description: 'Juicy skewered seekh kebabs seasoned with fresh herbs and grilled over high heat.',
+          },
+          {
+            name: 'Chicken Tikka & Rice',
+            price: '$16.99',
+            description: 'Charred red-marinated tandoori chicken tikka plated over spiced basmati rice.',
+          },
+          {
+            name: 'Chapli Kebab',
+            price: 'Ask',
+            description: 'Authentic Peshawari-style spiced minced meat patty seared crisp and juicy.',
+          },
+          {
+            name: 'Lamb Seekh Kebab',
+            price: 'Ask',
+            description: 'Aromatic minced lamb skewers blended with coriander, ginger, and green chili.',
+          },
+        ],
+      },
+      {
+        id: 'karahi-entrees',
+        title: 'Karahi & Curries',
+        engraving: 'chop',
+        items: [
+          {
+            name: 'Chicken Kadai / Karahi',
+            price: '$14.99',
+            description: 'Wok-seared chicken simmered with fresh tomatoes, green chili, ginger, and crushed coriander.',
+          },
+          {
+            name: 'Goat Kadai / Karahi',
+            price: '$17.99',
+            description: 'Bone-in goat cooked traditionally in a blazing iron kadai garnished with cilantro and ginger.',
+          },
+          {
+            name: 'Goat Korma',
+            price: '$17.99',
+            description: 'Silky slow-braised goat curry steeped in toasted whole spices and caramelized onion.',
+          },
+          {
+            name: 'Aloo Keema',
+            price: '$16.99',
+            description: 'Savory minced beef simmered with tender potatoes, ginger, and warming masala.',
+          },
+          {
+            name: 'Chicken Tikka Masala',
+            price: 'Ask',
+            description: 'Charred tandoori chicken folded into a rich, velvety spiced tomato cream sauce.',
+          },
+        ],
+      },
+      {
+        id: 'rice-biryani',
+        title: 'Rice & Biryani',
+        engraving: 'handi',
+        items: [
+          {
+            name: 'Goat Biryani',
+            price: 'Market',
+            description: 'Fragrant long-grain basmati layered with tender spiced goat, herbs, and saffron aroma.',
+          },
+          {
+            name: 'Chicken Biryani',
+            price: '$16.99',
+            description: 'Classic aromatic Pakistani biryani steamed with juicy bone-in chicken and warm spices.',
+          },
+          {
+            name: 'Plain Pulao Rice',
+            price: '$5.99',
+            description: 'Fluffy, delicately spiced basmati rice — the perfect companion to curries and BBQ.',
+          },
+        ],
+      },
+      {
+        id: 'breads',
+        title: 'Fresh Tandoori Naan',
+        engraving: 'grill',
+        items: [
+          {
+            name: 'Plain Naan',
+            price: '$1.79 – $2.49',
+            description: 'Hand-stretched flatbread baked fresh against our clay tandoor walls.',
+          },
+          {
+            name: 'Butter Naan',
+            price: '$2.99',
+            description: 'Soft tandoori naan brushed generously with melted butter straight from the oven.',
+          },
+          {
+            name: 'Garlic Naan',
+            price: '$3.99',
+            description: 'Golden blistered naan crowned with roasted chopped garlic and fresh cilantro.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'desserts-drinks',
+    label: 'SWEETS & DRINKS',
+    sections: [
+      {
+        id: 'desserts',
+        title: 'Traditional Desserts',
         engraving: 'caviar',
         items: [
           {
-            name: 'Charred Arabian Tiger Prawns',
-            price: '32',
-            description: 'Smoked over cedar coals with brown butter, crushed green chili, and lime leaf.',
+            name: 'Gulab Jamun',
+            price: '$4.99',
+            description: 'Warm golden milk-solid dumplings steeped in aromatic cardamom rose syrup.',
           },
           {
-            name: 'Royal Osetra Caviar Service',
-            price: '165',
-            description: 'Served over hand-carved obsidian ice with warm saffron mini-naan and cultured malai.',
-          },
-          {
-            name: 'Ember-Roasted Lobster Tail',
-            price: '54',
-            description: 'Brushed tableside with Kashmiri saffron ghee, blistered garlic, and black lime.',
-          },
-          {
-            name: 'Spiced Hamachi Crudo',
-            price: '28',
-            description: 'Yuzu-tamarind leche, crisp pomegranate jewels, pickled green mango, mint oil.',
+            name: 'Rasmalai',
+            price: '$5.99',
+            description: 'Delicate chilled cheese medallions bathed in creamy saffron pistachio milk.',
           },
         ],
       },
       {
-        id: 'shareable-appetizers',
-        title: 'Shareable Appetizers',
-        engraving: 'handi',
-        callout: {
-          name: 'Dera Khyber Royal Chapli Tartare',
-          price: '225',
-          badge: 'Signature Reserve',
-          description:
-            'Hand-cut prime Miyazaki A5 ribeye folded with smoked pomegranate molasses, roasted coriander, crispy flatbread tuiles, and 30g Kaluga caviar finished tableside.',
-        },
-        items: [
-          {
-            name: 'Peshawari Chapli Sliders',
-            price: '24',
-            description: 'Seared heirloom beef medallions, charred tomato chutney, brioche kulcha, herb raita.',
-          },
-          {
-            name: 'Black Truffle Garlic Naan',
-            price: '22',
-            description: 'Blistered in our 900°F clay tandoor, brushed with cultured ghee and shaved winter truffle.',
-          },
-          {
-            name: 'Smoked Lamb Samosa',
-            price: '19',
-            description: 'Flaky saffron-dusted pastry filled with 12-hour braised shoulder and mint emulsion.',
-          },
-          {
-            name: 'Crisp Lotus & Chickpea Chaat',
-            price: '18',
-            description: 'Whipped strained yogurt, tamarind reduction, roasted cumin, jewel-red pomegranate.',
-          },
-        ],
-      },
-      {
-        id: 'butchers-feast',
-        title: "Butcher's Dastarkhwan®",
-        engraving: 'grill',
-        callout: {
-          name: "The Butcher's Dastarkhwan",
-          price: '84 / guest',
-          badge: 'Most Celebrated',
-          description:
-            'Our signature Michelin-caliber feast: four selected cuts of prime halal beef & highland lamb grilled tableside over white-hot coals, accompanied by heirloom saffron pulao, charred vegetables, blistered garlic naan, three artisanal chutneys, and warm cardamom kulfi.',
-        },
-        items: [
-          {
-            name: 'Prime USDA Hanger Steak',
-            price: 'Included',
-            description: 'Rich mineral depth marinated lightly with black pepper and Khewra salt.',
-          },
-          {
-            name: '45-Day Dry-Aged Ribeye Cap',
-            price: 'Included',
-            description: 'Unrivaled buttery marbling kissed with rendered tail-fat smoke.',
-          },
-          {
-            name: 'Khyber Highland Lamb Chops',
-            price: 'Included',
-            description: 'French-trimmed double cuts seared crispy at the bone over cedar embers.',
-          },
-          {
-            name: 'Smoked Seekh Kebab Royale',
-            price: 'Included',
-            description: 'Hand-minced wagyu & lamb skewered on forged brass swords with crushed coriander.',
-          },
-        ],
-      },
-      {
-        id: 'steak-omakase',
-        title: 'Steak Omakase',
-        engraving: 'chop',
-        items: [
-          {
-            name: 'Ten-Course Fire Tasting',
-            price: '210 / guest',
-            description:
-              'Chef-curated journey across Japanese A5 Miyazaki, dry-aged porterhouse, bone marrow handi, and seasonal caviar courses.',
-          },
-          {
-            name: 'Whole Dum Pukht Lamb (24hr Notice)',
-            price: '390',
-            description:
-              'Slow-braised for 14 hours inside a dough-sealed copper deg over dying coals. Serves 4–6 guests.',
-          },
-        ],
-      },
-      {
-        id: 'meat',
-        title: 'Prime Cuts & Grill',
-        engraving: 'chop',
-        items: [
-          {
-            name: 'Shinwari Salt-Aged Tomahawk (40oz)',
-            price: '195',
-            description: '60-day Himalayan pink salt dry-aged bone-in ribeye carved tableside.',
-          },
-          {
-            name: 'Miyazaki A5 Ribeye (6oz)',
-            price: '160',
-            description: 'Certified Japanese Wagyu marbled to perfection, finished with flaky rock salt.',
-          },
-          {
-            name: 'Charsi Karahi Ribeye Cubes',
-            price: '72',
-            description: 'Sizzling skillet finished tableside with heirloom blistered tomatoes and black pepper.',
-          },
-          {
-            name: 'Prime Filet Mignon (10oz)',
-            price: '68',
-            description: 'Center-cut tenderloin smoked with rosemary ghee and roasted garlic confit.',
-          },
-          {
-            name: 'Highland Rack of Lamb',
-            price: '66',
-            description: 'Herb-crusted, charcoal-kissed, rested over warm mint-pomegranate jus.',
-          },
-          {
-            name: 'Malai Boti Truffle Skewers',
-            price: '44',
-            description: 'Free-range chicken supreme steeped in cardamom cream, aged cheddar, and white pepper.',
-          },
-        ],
-      },
-      {
-        id: 'accompaniments',
-        title: 'Savory Accompaniments',
-        engraving: 'handi',
-        items: [
-          {
-            name: 'Saffron Kabuli Pulao',
-            price: '22',
-            description: 'Aged long-grain basmati glazed with caramelized carrots, black raisins, and pistachios.',
-          },
-          {
-            name: 'Charcoal Roasted Bone Marrow',
-            price: '26',
-            description: 'Served bubbling with pickled shallots, herb gremolata, and warm sourdough naan.',
-          },
-          {
-            name: 'Smoked Dal Khyber',
-            price: '18',
-            description: '24-hour black lentils simmered over glowing coals with cultured butter and cream.',
-          },
-          {
-            name: 'Pomegranate & Walnut Fattoush',
-            price: '16',
-            description: 'Charred baby gem, crisp pita, sumac dressing, fresh mint and basil.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'elixirs',
-    label: 'ELIXIRS & CHAI',
-    sections: [
-      {
-        id: 'signature-elixirs',
-        title: 'Signature Elixirs',
+        id: 'drinks',
+        title: 'Drinks & Refreshments',
         engraving: 'goblet',
         items: [
           {
-            name: 'The Saffron Dirty Martini',
-            price: '18',
-            description: 'House botanical distillate, saffron brine, green cardamom olive skewer, ice-cold coupe.',
+            name: 'Mango Lassi',
+            price: '$3.99',
+            description: 'Creamy, chilled ripe mango and yogurt smoothie — the classic cool pairing for spice.',
           },
           {
-            name: 'Pomegranate Smoke Spritz',
-            price: '16',
-            description: 'Cold-pressed Kandahari pomegranate, cedar-smoked rosemary, sparkling verjus.',
-          },
-          {
-            name: 'Khyber Emerald Highball',
-            price: '15',
-            description: 'Clarified cucumber, crushed mint, black lime cordial, crackling tonic.',
-          },
-          {
-            name: 'Amber Rose Old Fashioned',
-            price: '19',
-            description: 'Zero-proof charred oak botanicals, saffron bitters, smoked rose petal cloud.',
+            name: 'Spiced Chai & Soft Drinks',
+            price: 'Ask',
+            description: 'Hot brewed traditional tea and chilled beverages available at the counter.',
           },
         ],
       },
+    ],
+  },
+  {
+    id: 'catering',
+    label: 'CATERING TRAYS',
+    sections: [
       {
-        id: 'tea-cellar',
-        title: 'Single-Estate Tea Cellar',
+        id: 'party-trays',
+        title: 'Half & Full Trays',
         engraving: 'handi',
-        items: [
-          {
-            name: 'Kashmiri Noon Chai',
-            price: '12',
-            description: 'Velvety blush-pink green tea aerated tableside with crushed pistachios and star anise.',
-          },
-          {
-            name: 'Peshawari Zafrani Kahwa',
-            price: '10',
-            description: 'Whole saffron threads, bruised green cardamom pods, wild mountain honey.',
-          },
-          {
-            name: 'Smoked Darjeeling First Flush',
-            price: '14',
-            description: 'Crisp floral clarity chilled in crystal stemware to pair with dry-aged beef.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'wine',
-    label: 'RESERVE CELLAR',
-    sections: [
-      {
-        id: 'vintage-flights',
-        title: 'Curated Pairing Flights',
-        engraving: 'goblet',
-        items: [
-          {
-            name: 'Artisanal Verjus & Reserve Teas',
-            price: '65',
-            description: 'Five-pour progression crafted by our cellar director to mirror grand cru structure.',
-          },
-          {
-            name: 'Rare Vintage Reserve List',
-            price: 'Market',
-            description: 'Available at our DIFC Dubai flagship cellar — over 600 international collector bottles.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'reserve-cuts',
-    label: 'RESERVE CUTS',
-    sections: [
-      {
-        id: 'salt-aged',
-        title: 'Himalayan Salt-Aged Vault',
-        engraving: 'chop',
         callout: {
-          name: '90-Day Grand Reserve Porterhouse (48oz)',
-          price: '285',
-          badge: 'Only 4 Per Night',
+          name: 'Custom Columbus Catering',
+          price: 'Call (614) 275-2022',
+          badge: 'Freshly Prepared',
           description:
-            'Hand-selected pasture-raised prime beef rested for ninety full days inside our glowing Khewra rock-salt sanctuary. Concentrated hazelnut aroma and velvet tenderness.',
+            'Hosting a family dinner, wedding, Eid celebration, or office lunch? We prepare fresh aluminum catering trays of Chicken Karahi, Goat Biryani, Beef Nihari, Seekh Kebabs, Appetizers, and Naan.',
         },
         items: [
           {
-            name: 'Olive-Fed Wagyu Striploin (5oz)',
-            price: '185',
-            description: 'Rare seasonal allocation with luminous oleic sweetness.',
+            name: 'Chicken Karahi Tray',
+            price: 'Call for Quote',
+            description: 'Garnished fresh with julienned ginger and green cilantro.',
           },
           {
-            name: '60-Day Dry-Aged Cote de Boeuf',
-            price: '220',
-            description: 'Massive bone-in centerpiece carved tableside over smoking cedar plank.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'order-online',
-    label: 'ORDER ONLINE',
-    sections: [
-      {
-        id: 'home-feast',
-        title: 'Dera Khyber at Home',
-        engraving: 'grill',
-        items: [
-          {
-            name: 'The Home Dastarkhwan Box (Serves 4)',
-            price: '195',
-            description: 'Our four signature marinated prime cuts, garlic naan dough, saffron pulao kit, and house chutneys.',
+            name: 'Chicken or Goat Biryani Tray',
+            price: 'Call for Quote',
+            description: 'Aromatic layered basmati rice ready to serve crowds.',
           },
           {
-            name: 'Khyber Spice & Salt Collection',
-            price: '48',
-            description: 'Hand-milled Chapli blend, Khewra flaky salt, smoked sumac, and Kashmiri saffron tin.',
+            name: 'Mixed BBQ Skewer Tray',
+            price: 'Call for Quote',
+            description: 'Assorted Seekh Kebabs, Chapli Kebabs, and Tandoori Chicken Tikka.',
+          },
+          {
+            name: 'Samosa & Pakora Appetizer Tray',
+            price: 'Call for Quote',
+            description: 'Crisp starters paired with tangy house chutneys.',
           },
         ],
       },
@@ -340,43 +282,43 @@ export const MENU_CATEGORIES: MenuCategory[] = [
 
 export const EDUCOTETION_CUTS = [
   {
-    id: 'ribeye-cap',
-    name: 'Ribeye Cap',
-    urdu: 'پشاور رب آئی کیپ',
-    aka: 'Spinalis Dorsi · The Butcher’s Crown',
-    bestCooked: 'Medium-Rare over roaring white cedar coals',
-    marbling: 'Extraordinary',
+    id: 'nihari',
+    name: 'Beef & Lamb Nihari',
+    urdu: 'نہاری',
+    aka: 'Slow-Braised Overnight Stew',
+    bestCooked: 'Low & slow until melt-in-your-mouth tender',
+    marbling: 'Rich & Velvety',
     description:
-      'Widely regarded as the most flavorful cut on the steer, the crescent cap wraps around the eye of the ribeye with ribbons of sweet intramuscular fat that melt instantly over open fire.',
+      'One of Pakistan’s most beloved culinary treasures. Bone-in beef or lamb simmers slowly with warming spices and is crowned tableside with crisp cilantro, fresh lime, and julienned ginger.',
   },
   {
-    id: 'lamb-chops',
-    name: 'Highland Lamb Chops',
-    urdu: 'خیبر چانپ',
-    aka: 'French-Trimmed Double Cut Rack',
-    bestCooked: 'High-heat sear, finished with Khewra rock salt',
-    marbling: 'Rich & Aromatic',
+    id: 'seekh-chapli',
+    name: 'Seekh & Chapli Kebabs',
+    urdu: 'سیخ و چپلی کباب',
+    aka: 'Authentic Khyber BBQ',
+    bestCooked: 'Charcoal skewers & hot iron tawa',
+    marbling: 'Juicy & Hand-Spiced',
     description:
-      'Sourced from mountain-grazing flocks fed on wild herbs. Seared directly over glowing embers until the fat cap turns amber and crackling crisp while the center stays blushing tender.',
+      'Rooted in the flavors of the Khyber region: minced beef, lamb, or chicken folded with toasted coriander, green chili, fresh herbs, and warm aromatic spices.',
   },
   {
-    id: 'tomahawk',
-    name: 'Dry-Aged Tomahawk',
-    urdu: 'ٹوماہاک اسٹیک',
-    aka: 'Long-Bone Rib Steak (40oz)',
-    bestCooked: 'Reverse-seared then blistered tableside',
-    marbling: 'Deep & Nutty',
+    id: 'karahi',
+    name: 'Chicken & Goat Kadai',
+    urdu: 'کڑاہی',
+    aka: 'Blazing Iron-Wok Classic',
+    bestCooked: 'High-heat sear with fresh tomatoes & ginger',
+    marbling: 'Bright & Savory',
     description:
-      'Aged for 45 to 60 days inside our Himalayan salt room, concentrating roasted hazelnut, toasted butter, and pure beef umami around an imposing carved rib bone.',
+      'Cooked fast and fragrant in a heavy kadai so blistered tomatoes, fresh green chili, and crushed spices cling vibrantly to tender meat.',
   },
   {
-    id: 'chapli',
-    name: 'Royal Chapli',
-    urdu: 'شاہی چپلی کباب',
-    aka: 'Heirloom Spiced Beef Medallion',
-    bestCooked: 'Cast-iron tawa in rendered ghee',
-    marbling: 'Hand-Ground 75/25',
+    id: 'tandoori-naan',
+    name: 'Clay-Oven Tandoori Naan',
+    urdu: 'تندوری نان',
+    aka: 'Plain · Butter · Garlic',
+    bestCooked: 'Slapped fresh inside a roaring clay tandoor',
+    marbling: 'Crisp & Pillowy',
     description:
-      'A masterwork of Peshawar: coarse hand-cut prime beef folded with cracked pomegranate seeds, toasted coriander, heirloom tomato, and fresh green chili.',
+      'Baked fresh to order throughout the day so every bite arrives puffed, blistered, and ready to scoop rich Nihari, Haleem, and Kadai.',
   },
 ];
