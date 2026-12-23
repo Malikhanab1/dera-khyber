@@ -140,8 +140,7 @@ export const VisitUsSection: React.FC<VisitUsSectionProps> = ({ onOpenReserve })
 
             <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1rem', color: 'var(--text-cream-muted)', lineHeight: 1.6 }}>
               <div>Call: <a href={`tel:${activeLoc.phone.replace(/\D/g, '')}`} style={{ color: 'var(--text-cream)', textDecoration: 'underline', textDecorationColor: 'rgba(182,127,48,0.6)' }}>{activeLoc.phone}</a></div>
-              <div>Email: <span style={{ color: 'var(--text-cream)' }}>{activeLoc.email}</span></div>
-              <div>Catering: <span style={{ color: 'var(--text-cream)' }}>catering@derakhybercolumbus.com</span></div>
+              <div>Catering &amp; Email: <a href={`mailto:${activeLoc.email}`} style={{ color: 'var(--text-cream)', textDecoration: 'underline', textDecorationColor: 'rgba(182,127,48,0.5)' }}>{activeLoc.email}</a></div>
             </div>
           </div>
 

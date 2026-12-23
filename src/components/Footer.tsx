@@ -117,11 +117,31 @@ export const Footer: React.FC = () => {
             );
           })}
 
-          {/* Social columns tailored to Dera Khyber Columbus OH */}
+          {/* Official Dera Khyber Social Profiles */}
           {[
-            { label: 'Dera Khyber', sub: 'Columbus, OH 43228', showAll: true, href: 'https://www.facebook.com/jazba.com.pk/videos/now-open-to-the-public-dera-khyber-columbus-oh-usa/1495742195292842/' },
-            { label: 'Catering & Events', sub: '(614) 275-2022', showAll: false, href: '/events' },
-            { label: 'Featured Video', sub: 'Daily Jazba News', showAll: false, href: 'https://www.facebook.com/jazba.com.pk/videos/now-open-to-the-public-dera-khyber-columbus-oh-usa/1495742195292842/' },
+            {
+              label: 'Facebook & IG',
+              sub: '@derakhyber_restaurent',
+              links: [
+                { icon: 'fb', href: 'https://www.facebook.com/profile.php?id=61597712739772', label: 'Official Facebook' },
+                { icon: 'ig', href: 'https://www.instagram.com/derakhyber_restaurent/reels/', label: 'Instagram Reels' },
+              ],
+            },
+            {
+              label: 'TikTok & Shorts',
+              sub: 'Reels & Grill Clips',
+              links: [
+                { icon: 'tt', href: 'https://www.tiktok.com/@derakhyber_restaurent', label: 'TikTok' },
+                { icon: 'yt', href: 'https://www.youtube.com/channel/UCs4eRQwWqihJ-TwG5f0u7DQ', label: 'YouTube Channel' },
+              ],
+            },
+            {
+              label: 'Contact Us',
+              sub: 'derakhyber410@gmail.com',
+              links: [
+                { icon: 'mail', href: 'mailto:derakhyber410@gmail.com', label: 'Email Dera Khyber' },
+              ],
+            },
           ].map((soc) => (
             <div key={soc.label} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               <span
@@ -138,29 +158,24 @@ export const Footer: React.FC = () => {
               <span style={{ fontSize: '0.8rem', color: 'var(--text-cream-muted)', marginTop: '-0.55rem' }}>
                 {soc.sub}
               </span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-                <a
-                  href={soc.href}
-                  target={soc.href.startsWith('http') ? '_blank' : undefined}
-                  rel={soc.href.startsWith('http') ? 'noreferrer' : undefined}
-                  aria-label={`${soc.label} Facebook`}
-                  style={{ color: 'var(--gold-light)' }}
-                >
-                  <Facebook size={18} strokeWidth={1.6} />
-                </a>
-                {soc.showAll && (
-                  <>
-                    <a
-                      href="https://instagram.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${soc.label} Instagram`}
-                      style={{ color: 'var(--gold-light)' }}
-                    >
-                      <Instagram size={18} strokeWidth={1.6} />
-                    </a>
-                  </>
-                )}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.95rem' }}>
+                {soc.links.map((lk) => (
+                  <a
+                    key={lk.label}
+                    href={lk.href}
+                    target={lk.href.startsWith('http') ? '_blank' : undefined}
+                    rel={lk.href.startsWith('http') ? 'noreferrer' : undefined}
+                    aria-label={lk.label}
+                    title={lk.label}
+                    style={{ color: 'var(--gold-light)', fontSize: '0.82rem', fontWeight: 700, letterSpacing: '0.06em' }}
+                  >
+                    {lk.icon === 'fb' && <Facebook size={18} strokeWidth={1.6} />}
+                    {lk.icon === 'ig' && <Instagram size={18} strokeWidth={1.6} />}
+                    {lk.icon === 'tt' && 'TT'}
+                    {lk.icon === 'yt' && 'YT'}
+                    {lk.icon === 'mail' && '✉ Email'}
+                  </a>
+                ))}
               </div>
             </div>
           ))}

@@ -28,7 +28,7 @@ export const AboutMantraSection: React.FC = () => {
             fontWeight: 400,
           }}
         >
-          Dera Khyber brings authentic Pakistani &amp; Indian flavors, sizzling charcoal BBQ, and warm hospitality to Columbus, Ohio.
+          A taste of tradition, made royal. Authentic Pakistani &amp; Indian cuisine in Columbus, Ohio.
         </motion.h2>
 
         {/* Mantra Callout Box with Label Breaking Top Border */}
@@ -114,7 +114,7 @@ export const AboutMantraSection: React.FC = () => {
             margin: 0,
           }}
         >
-          Now Open to the Public · 425 Industrial Mile Rd, Columbus, OH 43228 · (614) 275-2022
+          Dine In • Takeout • Catering — Come hungry. Leave happy. · 425 Industrial Mile Rd, Columbus, OH 43228 · (614) 275-2022
         </p>
       </div>
     </section>

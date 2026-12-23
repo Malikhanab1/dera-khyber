@@ -205,14 +205,23 @@ export const Navbar: React.FC = () => {
               {renderDesktopDropdown('order', ORDER_ITEMS, true)}
             </div>
             <a
-              href="https://www.facebook.com/jazba.com.pk/videos/now-open-to-the-public-dera-khyber-columbus-oh-usa/1495742195292842/"
+              href="https://www.facebook.com/profile.php?id=61597712739772"
               target="_blank"
               rel="noreferrer"
-              aria-label="Dera Khyber Columbus Facebook Video"
+              aria-label="Dera Khyber Official Facebook"
               className="nav-link-item"
               style={{ paddingLeft: '0.2rem' }}
             >
-              <FacebookIcon size={17} strokeWidth={1.6} />
+              <FacebookIcon size={16} strokeWidth={1.6} />
+            </a>
+            <a
+              href="https://www.instagram.com/derakhyber_restaurent/reels/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Dera Khyber Official Instagram"
+              className="nav-link-item"
+            >
+              <Instagram size={16} strokeWidth={1.6} />
             </a>
           </nav>
         </motion.div>
@@ -407,9 +416,18 @@ export const Navbar: React.FC = () => {
                     What&apos;s New
                   </Link>
 
-                  <div style={{ marginTop: '1.5rem' }}>
-                    <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
-                      <Instagram size={22} color="#b67f30" />
+                  <div style={{ marginTop: '1.5rem', display: 'flex', gap: '1.4rem', alignItems: 'center' }}>
+                    <a href="https://www.facebook.com/profile.php?id=61597712739772" target="_blank" rel="noreferrer" aria-label="Facebook">
+                      <FacebookIcon size={21} color="#b67f30" />
+                    </a>
+                    <a href="https://www.instagram.com/derakhyber_restaurent/reels/" target="_blank" rel="noreferrer" aria-label="Instagram">
+                      <Instagram size={21} color="#b67f30" />
+                    </a>
+                    <a href="https://www.tiktok.com/@derakhyber_restaurent" target="_blank" rel="noreferrer" aria-label="TikTok" style={{ color: '#b67f30', fontWeight: 700, fontSize: '0.9rem' }}>
+                      TT
+                    </a>
+                    <a href="https://www.youtube.com/channel/UCs4eRQwWqihJ-TwG5f0u7DQ" target="_blank" rel="noreferrer" aria-label="YouTube" style={{ color: '#b67f30', fontWeight: 700, fontSize: '0.9rem' }}>
+                      YT
                     </a>
                   </div>
                 </nav>
