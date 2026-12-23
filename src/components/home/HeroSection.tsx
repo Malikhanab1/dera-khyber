@@ -1,28 +1,109 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { Pause, Play } from 'lucide-react';
 import { KhyberEmblem } from '../Ornaments';
 
 /**
- * Hero section faithfully matching the COTE screen recording choreography:
- * 1. Opens dark over the glowing center grill with a thin gold ring drawing itself
- * 2. Illuminates the overhead charcoal grill while revealing the bold luminous
- *    DERA [✦] KHYBER wordmark lockup
- * 3. Smoothly dissolves the center lockup after ~3.6s so the live grill takes center stage
- *    (click the subtle corner badge or pause button anytime to replay or hold)
+ * Cinema-grade Hero Section:
+ * 1. Opens with a glowing thin gold ring drawing itself over the grill
+ * 2. Illuminates the overhead charcoal grill with floating GPU-light golden ember canvas
+ * 3. Reveals the bold luminous DERA [✦] KHYBER lockup, then gracefully dissolves to reveal
+ *    the unobstructed grill with a bottom-left replay chip
+ * 4. Smooth scroll-linked parallax depth sinks & darkens the grill as you scroll down
  */
 export const HeroSection: React.FC = () => {
   const [paused, setPaused] = useState(false);
   const [stage, setStage] = useState<'ring' | 'reveal' | 'grill'>('ring');
+  const sectionRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const bgParallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const bgParallaxScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.12]);
+  const scrimOpacity = useTransform(scrollYProgress, [0, 1], [0.22, 0.78]);
 
   useEffect(() => {
-    const t1 = setTimeout(() => setStage('reveal'), 650);
+    const t1 = setTimeout(() => setStage('reveal'), 620);
     const t2 = setTimeout(() => {
       if (!paused) setStage('grill');
-    }, 4200);
+    }, 4300);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
+    };
+  }, [paused]);
+
+  // Lightweight 60fps floating charcoal ember sparks on <canvas>
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || paused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let rafId = 0;
+    let visible = true;
+
+    const resize = () => {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(canvas);
+
+    const count = 26;
+    const sparks = Array.from({ length: count }, () => ({
+      x: canvas.width * (0.28 + Math.random() * 0.44),
+      y: canvas.height * (0.45 + Math.random() * 0.52),
+      r: 0.9 + Math.random() * 1.9,
+      vy: 0.28 + Math.random() * 0.52,
+      vx: (Math.random() - 0.5) * 0.35,
+      alpha: 0.25 + Math.random() * 0.55,
+      phase: Math.random() * Math.PI * 2,
+    }));
+
+    const tick = (t: number) => {
+      if (visible) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of sparks) {
+          s.y -= s.vy;
+          s.x += s.vx + Math.sin(t * 0.0014 + s.phase) * 0.22;
+          if (s.y < canvas.height * 0.12) {
+            s.y = canvas.height * (0.72 + Math.random() * 0.28);
+            s.x = canvas.width * (0.28 + Math.random() * 0.44);
+          }
+          const glow = s.alpha * (0.65 + 0.35 * Math.sin(t * 0.004 + s.phase));
+          const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 3.8);
+          grad.addColorStop(0, `rgba(255, 214, 130, ${glow})`);
+          grad.addColorStop(0.45, `rgba(210, 128, 38, ${glow * 0.55})`);
+          grad.addColorStop(1, 'rgba(182, 127, 48, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * 3.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      observer.disconnect();
     };
   }, [paused]);
 
@@ -36,6 +117,7 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       className="stroke-full"
       style={{
         position: 'relative',
@@ -47,37 +129,56 @@ export const HeroSection: React.FC = () => {
       }}
     >
       <div className="inner-frame" style={{ height: '100%', overflow: 'hidden', position: 'relative' }}>
-        {/* Full-bleed overhead sizzling grill visual fading up from darkness */}
-        <motion.img
-          src="/images/hero-grill.jpg"
-          alt="Dera Khyber Columbus overhead sizzling charcoal BBQ grill with kebabs and chutneys"
-          fetchPriority="high"
-          decoding="async"
-          className={`hero-bg-motion ${paused ? 'is-paused' : ''}`}
-          initial={{ opacity: 0.14, scale: 1.05 }}
-          animate={{
-            opacity: stage === 'ring' ? 0.24 : 0.84,
-            filter: stage === 'ring' ? 'brightness(0.42) contrast(1.25)' : 'brightness(0.82) contrast(1.08)',
-          }}
-          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+        {/* Parallax Grill Backdrop */}
+        <motion.div
           style={{
             position: 'absolute',
             inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            objectPosition: 'center',
+            y: bgParallaxY,
+            scale: bgParallaxScale,
+            willChange: 'transform',
+          }}
+        >
+          <motion.img
+            src="/images/hero-grill.jpg"
+            alt="Dera Khyber Columbus overhead sizzling charcoal BBQ grill with kebabs and chutneys"
+            fetchPriority="high"
+            decoding="async"
+            className={`hero-bg-motion ${paused ? 'is-paused' : ''}`}
+            initial={{ opacity: 0.16, scale: 1.08 }}
+            animate={{
+              opacity: stage === 'ring' ? 0.28 : 0.88,
+              filter: stage === 'ring' ? 'brightness(0.45) contrast(1.22)' : 'brightness(0.84) contrast(1.08)',
+            }}
+            transition={{ duration: 1.45, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center',
+            }}
+          />
+        </motion.div>
+
+        {/* Scroll-darkening Velvet Vignette */}
+        <motion.div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: '#000',
+            opacity: scrimOpacity,
+            pointerEvents: 'none',
           }}
         />
 
-        {/* Intro Thin Gold Ring Drawing Over the Center Grill */}
+        {/* Intro Thin Gold Ring Drawing Over Center Grill */}
         <AnimatePresence>
           {stage === 'ring' && (
             <motion.svg
               key="intro-ring"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0, scale: 1.12 }}
+              exit={{ opacity: 0, scale: 1.14 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               viewBox="0 0 240 240"
               style={{
@@ -96,8 +197,8 @@ export const HeroSection: React.FC = () => {
                 cy="120"
                 r="104"
                 fill="none"
-                stroke="#b67f30"
-                strokeWidth="1.2"
+                stroke="#d29d4b"
+                strokeWidth="1.25"
                 strokeDasharray="660"
                 initial={{ strokeDashoffset: 660 }}
                 animate={{ strokeDashoffset: 0 }}
@@ -107,7 +208,7 @@ export const HeroSection: React.FC = () => {
           )}
         </AnimatePresence>
 
-        {/* Warm Ember Pulse & Vignette */}
+        {/* Warm Ember Glow & Subtle Smoke Wisps */}
         <div
           className="hero-ember-glow"
           style={{
@@ -117,20 +218,22 @@ export const HeroSection: React.FC = () => {
             pointerEvents: 'none',
           }}
         />
-        <div
+
+        {/* Floating GPU-light Golden Ember Sparks Canvas */}
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
           style={{
             position: 'absolute',
             inset: 0,
-            background:
-              stage === 'grill'
-                ? 'radial-gradient(circle at 50% 50%, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.48) 100%)'
-                : 'radial-gradient(circle at 50% 50%, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.68) 100%)',
-            transition: 'background 1.2s ease',
+            width: '100%',
+            height: '100%',
             pointerEvents: 'none',
+            zIndex: 3,
+            mixBlendMode: 'screen',
           }}
         />
 
-        {/* Subtle Rising Charcoal Smoke Wisps */}
         {!paused && (
           <>
             <div className="smoke-wisp" style={{ width: '180px', height: '180px', left: '44%', top: '48%', animationDelay: '0s' }} />
@@ -139,7 +242,7 @@ export const HeroSection: React.FC = () => {
           </>
         )}
 
-        {/* Centerpiece Luminous Wordmark Lockup (Reveals & Gracefully Dissolves like COTE) */}
+        {/* Centerpiece Luminous Wordmark Lockup */}
         <div
           style={{
             position: 'relative',
@@ -242,10 +345,10 @@ export const HeroSection: React.FC = () => {
             <motion.button
               type="button"
               initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 0.9, y: 0 }}
+              animate={{ opacity: 0.92, y: 0 }}
               exit={{ opacity: 0 }}
-              whileHover={{ opacity: 1 }}
-              transition={{ duration: 0.7 }}
+              whileHover={{ opacity: 1, y: -2 }}
+              transition={{ duration: 0.65 }}
               onClick={() => setStage('reveal')}
               style={{
                 position: 'absolute',
@@ -256,8 +359,9 @@ export const HeroSection: React.FC = () => {
                 alignItems: 'center',
                 gap: '0.6rem',
                 padding: '0.5rem 1rem',
-                background: 'rgba(0,0,0,0.62)',
-                border: '1px solid rgba(182,127,48,0.65)',
+                background: 'rgba(0,0,0,0.68)',
+                border: '1px solid rgba(182,127,48,0.68)',
+                backdropFilter: 'blur(6px)',
                 color: '#efe8db',
                 fontSize: '0.76rem',
                 letterSpacing: '0.18em',
@@ -271,7 +375,7 @@ export const HeroSection: React.FC = () => {
           )}
         </AnimatePresence>
 
-        {/* Bottom-Right Filled Gold Pause/Play Control matching COTE video */}
+        {/* Bottom-Right Filled Gold Pause/Play Control */}
         <button
           type="button"
           onClick={handleTogglePause}
@@ -287,7 +391,7 @@ export const HeroSection: React.FC = () => {
             borderRadius: '50%',
             border: '1px solid #d29d4b',
             background: '#b67f30',
-            boxShadow: '0 0 22px rgba(182, 127, 48, 0.55)',
+            boxShadow: '0 0 24px rgba(182, 127, 48, 0.58)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
