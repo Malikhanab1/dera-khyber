@@ -8,8 +8,9 @@ const FOOTER_COLUMNS = [
   {
     title: 'Explore',
     links: [
-      { label: 'Full Menu', to: '/menus/columbus' },
-      { label: 'BBQ & Tandoor', to: '/locations/bbq-tandoor' },
+      { label: 'About Us', to: '/about' },
+      { label: 'Full Menu', to: '/menu' },
+      { label: 'Reservations', to: '/reservations' },
       { label: 'Dish Guide', to: '/edukhyber' },
       { label: 'Press & Video', to: '/press' },
       { label: 'Careers', to: '/careers' },

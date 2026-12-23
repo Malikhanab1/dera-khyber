@@ -11,10 +11,10 @@ interface DropdownItem {
 }
 
 const MENU_ITEMS: DropdownItem[] = [
-  { label: 'Full Menu', to: '/menus/columbus' },
+  { label: 'Full Menu', to: '/menu' },
   { label: 'BBQ & Tandoor', to: '/menus/bbq-tandoor', indented: true },
   { label: 'Catering Trays', to: '/menus/catering' },
-  { label: 'Sweets & Drinks', to: '/menus/columbus' },
+  { label: 'Sweets & Drinks', to: '/menu' },
 ];
 
 const LOCATION_ITEMS: DropdownItem[] = [
@@ -26,11 +26,12 @@ const LOCATION_ITEMS: DropdownItem[] = [
 ];
 
 const ABOUT_ITEMS: DropdownItem[] = [
-  { label: 'Careers', to: '/careers' },
+  { label: 'Our Story', to: '/about' },
   { label: 'Our Team', to: '/ourteam' },
   { label: 'Dish Guide', to: '/edukhyber' },
   { label: 'Press & Video', to: '/press' },
   { label: "What's New", to: '/whatsnew' },
+  { label: 'Careers', to: '/careers' },
 ];
 
 const ORDER_ITEMS: DropdownItem[] = [
@@ -218,7 +219,7 @@ export const Navbar: React.FC = () => {
 
         {/* Straddling Centered Notched BOOK A TABLE Plaque */}
         <div className="book-plaque-wrap">
-          <Link to="/our-locations" className="notched-plaque book-plaque">
+          <Link to="/reservations" className="notched-plaque book-plaque">
             <span className="notched-plaque__dot notched-plaque__dot--tl" />
             <span className="notched-plaque__dot notched-plaque__dot--tr" />
             <span className="notched-plaque__dot notched-plaque__dot--bl" />
@@ -254,7 +255,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Sticky Bottom BOOK A TABLE Bar */}
       <div className="mobile-book-bar">
-        <Link to="/our-locations">Book a Table</Link>
+        <Link to="/reservations">Book a Table</Link>
       </div>
 
       {/* Full-Screen Arched Gold Temple Mobile Drawer */}

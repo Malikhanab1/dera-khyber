@@ -143,16 +143,16 @@ export const VisitUsSection: React.FC<VisitUsSectionProps> = ({ onOpenReserve })
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center' }}>
+            <Link to="/reservations" className="btn-cream">
+              Make a Reservation
+            </Link>
             <button
               type="button"
               onClick={() => onOpenReserve?.(activeLoc.slug)}
-              className="btn-cream"
+              className="btn-gold-outline"
             >
-              Make a Reservation
+              Quick Reserve
             </button>
-            <Link to="/events" className="btn-gold-outline">
-              Book an Event
-            </Link>
           </div>
         </div>
       </div>

@@ -30,8 +30,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenReserve }) => {
         image="/images/careers-team.jpg"
         imageAlt="Dera Khyber Columbus hospitality team"
         buttons={[
-          { label: 'Explore Full Menu', to: '/menus/columbus' },
-          { label: 'Meet Our Team', to: '/ourteam' },
+          { label: 'Our Story', to: '/about' },
+          { label: 'Explore Menu', to: '/menu' },
         ]}
       />
       <SplitFeatureSection
