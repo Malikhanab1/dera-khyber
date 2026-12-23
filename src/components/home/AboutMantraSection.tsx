@@ -28,7 +28,7 @@ export const AboutMantraSection: React.FC = () => {
             fontWeight: 400,
           }}
         >
-          Dera Khyber is the region&apos;s premier dry-aged Charcoal Steakhouse and a celebrated temple of Pashtun fire hospitality.*
+          Dera Khyber brings authentic Pakistani &amp; Indian flavors, sizzling charcoal BBQ, and warm hospitality to Columbus, Ohio.
         </motion.h2>
 
         {/* Mantra Callout Box with Label Breaking Top Border */}
@@ -102,7 +102,7 @@ export const AboutMantraSection: React.FC = () => {
             color: 'rgba(239, 232, 219, 0.88)',
           }}
         >
-          Dera Khyber marries the ancient conviviality of Khyber hearth dining — sizzling prime cuts, blistering tandoori bread, and vibrant pomegranate chutneys — with the refined precision, wine-cellar ritual, and electric warmth of a modern classic steakhouse.
+          Whether it&apos;s slow-cooked Beef &amp; Lamb Nihari, Goat Biryani, juicy Seekh &amp; Chapli Kebabs, Chicken Kadai, or fresh clay-oven naan — every meal is crafted for memorable moments with friends and family at reasonable prices.
         </motion.p>
 
         <p
@@ -114,7 +114,7 @@ export const AboutMantraSection: React.FC = () => {
             margin: 0,
           }}
         >
-          *Recognized among Asia&apos;s 101 Best Charcoal &amp; Steak Restaurants
+          Now Open to the Public · 425 Industrial Mile Rd, Columbus, OH 43228 · (614) 275-2022
         </p>
       </div>
     </section>

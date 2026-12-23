@@ -6,30 +6,31 @@ import { NewsletterBar } from './NewsletterBar';
 
 const FOOTER_COLUMNS = [
   {
-    title: 'About',
+    title: 'Explore',
     links: [
+      { label: 'Full Menu', to: '/menus/columbus' },
+      { label: 'BBQ & Tandoor', to: '/locations/bbq-tandoor' },
+      { label: 'Dish Guide', to: '/edukhyber' },
+      { label: 'Press & Video', to: '/press' },
       { label: 'Careers', to: '/careers' },
-      { label: 'Team', to: '/ourteam' },
-      { label: 'EduKhyber', to: '/edukhyber' },
-      { label: 'About Dera Group', to: '/our-locations' },
-      { label: 'Press', to: '/press' },
     ],
   },
   {
-    title: 'Shop',
+    title: 'Order',
     links: [
-      { label: 'Khyber Spice Box', to: '/menus/peshawar' },
-      { label: 'Gift Cards', to: '/our-locations' },
-      { label: 'Islamabad Delivery', to: '/menus/islamabad' },
-      { label: 'Lahore Delivery', to: '/menus/lahore' },
+      { label: 'DoorDash Delivery', to: '/locations/takeout-delivery' },
+      { label: 'Uber Eats / Grubhub', to: '/locations/takeout-delivery' },
+      { label: 'Catering Trays', to: '/events' },
+      { label: 'Direct Pickup', to: '/locations/columbus' },
     ],
   },
   {
-    title: 'Contact',
+    title: 'Visit',
     links: [
-      { label: 'Partnerships', to: '/events' },
-      { label: 'Private Dining', to: '/events' },
-      { label: 'Press Inquiries', to: '/press' },
+      { label: '425 Industrial Mile Rd', to: '/our-locations' },
+      { label: 'Columbus, OH 43228', to: '/our-locations' },
+      { label: '(614) 275-2022', to: '/locations/columbus' },
+      { label: 'Daily 11 AM – 9:30 PM', to: '/our-locations' },
     ],
   },
 ];
@@ -115,11 +116,11 @@ export const Footer: React.FC = () => {
             );
           })}
 
-          {/* Social columns mirroring COTE footer */}
+          {/* Social columns tailored to Dera Khyber Columbus OH */}
           {[
-            { label: 'Dera Khyber', sub: 'Charcoal Steakhouse', showAll: true },
-            { label: 'TAHKHANA', sub: 'Subterranean Lounge', showAll: false },
-            { label: 'Dera Khyber DIFC', sub: 'Dubai Flagship', showAll: false },
+            { label: 'Dera Khyber', sub: 'Columbus, OH 43228', showAll: true, href: 'https://www.facebook.com/jazba.com.pk/videos/now-open-to-the-public-dera-khyber-columbus-oh-usa/1495742195292842/' },
+            { label: 'Catering & Events', sub: '(614) 275-2022', showAll: false, href: '/events' },
+            { label: 'Featured Video', sub: 'Daily Jazba News', showAll: false, href: 'https://www.facebook.com/jazba.com.pk/videos/now-open-to-the-public-dera-khyber-columbus-oh-usa/1495742195292842/' },
           ].map((soc) => (
             <div key={soc.label} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               <span
@@ -138,33 +139,24 @@ export const Footer: React.FC = () => {
               </span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                 <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${soc.label} Instagram`}
+                  href={soc.href}
+                  target={soc.href.startsWith('http') ? '_blank' : undefined}
+                  rel={soc.href.startsWith('http') ? 'noreferrer' : undefined}
+                  aria-label={`${soc.label} Facebook`}
                   style={{ color: 'var(--gold-light)' }}
                 >
-                  <Instagram size={18} strokeWidth={1.6} />
+                  <Facebook size={18} strokeWidth={1.6} />
                 </a>
                 {soc.showAll && (
                   <>
                     <a
-                      href="https://facebook.com"
+                      href="https://instagram.com"
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`${soc.label} Facebook`}
+                      aria-label={`${soc.label} Instagram`}
                       style={{ color: 'var(--gold-light)' }}
                     >
-                      <Facebook size={18} strokeWidth={1.6} />
-                    </a>
-                    <a
-                      href="https://tiktok.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${soc.label} TikTok`}
-                      style={{ color: 'var(--gold-light)', fontSize: '0.85rem', fontWeight: 700 }}
-                    >
-                      TT
+                      <Instagram size={18} strokeWidth={1.6} />
                     </a>
                   </>
                 )}
@@ -214,7 +206,7 @@ export const Footer: React.FC = () => {
             color: 'var(--gold-light)',
           }}
         >
-          Charcoal Steakhouse
+          Columbus, OH · 425 Industrial Mile Rd
         </div>
 
         <div
@@ -230,7 +222,7 @@ export const Footer: React.FC = () => {
             color: 'var(--text-cream-muted)',
           }}
         >
-          <span>© Dera Khyber 2026</span>
+          <span>© Dera Khyber Restaurant 2026 · Columbus, OH</span>
           <div style={{ display: 'flex', gap: '1.8rem' }}>
             <Link to="/our-locations">Site Credits</Link>
             <Link to="/privacypolicy">Privacy Policy</Link>

@@ -7,10 +7,10 @@ interface NewsletterBarProps {
   compact?: boolean;
 }
 
-const LOCATION_OPTIONS = ['Islamabad', 'Lahore', 'Peshawar', 'Karachi', 'Dubai'];
+const LOCATION_OPTIONS = ['Dine-In', 'Takeout', 'Catering', 'Weekend Specials'];
 
 export const NewsletterBar: React.FC<NewsletterBarProps> = ({
-  prompt = 'Do you like meat? Fire? Ridiculously fun times? Sign up to stay up to date on the latest & greatest from Dera Khyber.',
+  prompt = 'Love authentic Pakistani BBQ, fresh tandoori naan, and rich Nihari? Join our Columbus list for specials, catering deals, and opening-week updates.',
   compact = false,
 }) => {
   const [email, setEmail] = useState('');
@@ -100,7 +100,7 @@ export const NewsletterBar: React.FC<NewsletterBarProps> = ({
                 color: selectedLoc ? 'var(--text-cream)' : 'var(--text-cream-muted)',
               }}
             >
-              <span>{selectedLoc || 'Select location'}</span>
+              <span>{selectedLoc || 'Select preference'}</span>
               <ChevronDown
                 size={15}
                 color="#b67f30"

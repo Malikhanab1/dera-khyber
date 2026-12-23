@@ -10,12 +10,12 @@ interface ReservationModalProps {
   defaultLocation?: string;
 }
 
-const TIME_SLOTS = ['5:30 PM', '6:15 PM', '7:00 PM', '7:45 PM', '8:30 PM', '9:15 PM', '10:00 PM'];
+const TIME_SLOTS = ['12:00 PM', '1:30 PM', '5:30 PM', '6:30 PM', '7:30 PM', '8:15 PM', '8:45 PM'];
 
 export const ReservationModal: React.FC<ReservationModalProps> = ({
   open,
   onClose,
-  defaultLocation = 'islamabad',
+  defaultLocation = 'columbus',
 }) => {
   const [city, setCity] = useState(defaultLocation);
 

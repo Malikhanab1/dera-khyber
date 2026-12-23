@@ -22,7 +22,9 @@ export const HeroSection: React.FC = () => {
       <div className="inner-frame" style={{ height: '100%', overflow: 'hidden', position: 'relative' }}>
         <img
           src="/images/hero-grill.jpg"
-          alt="Dera Khyber overhead sizzling brass charcoal grill with prime ribeye and lamb chops"
+          alt="Dera Khyber Columbus overhead sizzling charcoal BBQ grill with kebabs and chutneys"
+          fetchPriority="high"
+          decoding="async"
           className={`hero-bg-motion ${paused ? 'is-paused' : ''}`}
           style={{
             position: 'absolute',
@@ -114,16 +116,42 @@ export const HeroSection: React.FC = () => {
               <span
                 style={{
                   fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(0.85rem, 1.3vw, 1.15rem)',
-                  letterSpacing: '0.32em',
+                  fontSize: 'clamp(0.8rem, 1.25vw, 1.1rem)',
+                  letterSpacing: '0.28em',
                   textTransform: 'uppercase',
                   color: '#efe8db',
                   textShadow: '0 2px 16px rgba(0,0,0,0.85)',
                 }}
               >
-                Charcoal Steakhouse
+                Columbus, OH · Pakistani &amp; Indian Cuisine
               </span>
               <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#b67f30' }} />
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexWrap: 'wrap',
+                gap: '0.65rem',
+                fontFamily: 'var(--font-serif)',
+                fontSize: 'clamp(1.05rem, 1.5vw, 1.35rem)',
+                letterSpacing: '0.06em',
+                color: '#e0b363',
+                textShadow: '0 2px 14px rgba(0,0,0,0.9)',
+                marginTop: '-0.35rem',
+              }}
+            >
+              <span dir="rtl" lang="ur">درہ خیبر ریسٹورنٹ</span>
+              <span aria-hidden="true">·</span>
+              <a
+                href="tel:+16142752022"
+                dir="ltr"
+                style={{ unicodeBidi: 'isolate', color: '#e0b363', textDecoration: 'none' }}
+              >
+                (614) 275-2022
+              </a>
             </div>
           </motion.div>
         </div>

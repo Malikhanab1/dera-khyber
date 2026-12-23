@@ -20,8 +20,8 @@ export const LocationsGridSection: React.FC = () => {
           className="locations-tile-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(6, 1fr)',
-            gap: '1rem',
+            gridTemplateColumns: 'repeat(4, 1fr)',
+            gap: '1.15rem',
           }}
         >
           {LOCATIONS.map((loc, idx) => {

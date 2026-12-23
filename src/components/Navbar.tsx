@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Instagram, Menu, X } from 'lucide-react';
+import { ChevronDown, Instagram, Facebook as FacebookIcon, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CornerFretwork, KhyberEmblem } from './Ornaments';
 
@@ -11,37 +11,32 @@ interface DropdownItem {
 }
 
 const MENU_ITEMS: DropdownItem[] = [
-  { label: 'Islamabad', to: '/menus/islamabad' },
-  { label: 'Tahkhana', to: '/menus/tahkhana', indented: true },
-  { label: 'Peshawar', to: '/menus/peshawar' },
-  { label: 'Lahore', to: '/menus/lahore' },
-  { label: 'Karachi', to: '/menus/karachi' },
-  { label: 'Dubai DIFC', to: '/menus/dubai' },
+  { label: 'Full Menu', to: '/menus/columbus' },
+  { label: 'BBQ & Tandoor', to: '/menus/bbq-tandoor', indented: true },
+  { label: 'Catering Trays', to: '/menus/catering' },
+  { label: 'Sweets & Drinks', to: '/menus/columbus' },
 ];
 
 const LOCATION_ITEMS: DropdownItem[] = [
-  { label: 'All Locations', to: '/our-locations' },
-  { label: 'Islamabad', to: '/locations/islamabad' },
-  { label: 'Tahkhana', to: '/locations/tahkhana', indented: true },
-  { label: 'Peshawar', to: '/locations/peshawar' },
-  { label: 'Lahore', to: '/locations/lahore' },
-  { label: 'Karachi', to: '/locations/karachi' },
-  { label: 'Dubai DIFC', to: '/locations/dubai' },
+  { label: 'Columbus, OH (43228)', to: '/locations/columbus' },
+  { label: 'BBQ & Tandoor', to: '/locations/bbq-tandoor', indented: true },
+  { label: 'Catering Trays', to: '/locations/catering' },
+  { label: 'Takeout & Delivery', to: '/locations/takeout-delivery' },
+  { label: 'All Details & Hours', to: '/our-locations' },
 ];
 
 const ABOUT_ITEMS: DropdownItem[] = [
   { label: 'Careers', to: '/careers' },
-  { label: 'Team', to: '/ourteam' },
-  { label: 'EduKhyber', to: '/edukhyber' },
-  { label: 'Press', to: '/press' },
+  { label: 'Our Team', to: '/ourteam' },
+  { label: 'Dish Guide', to: '/edukhyber' },
+  { label: 'Press & Video', to: '/press' },
   { label: "What's New", to: '/whatsnew' },
-  { label: 'Gift Cards', to: '/our-locations' },
 ];
 
 const ORDER_ITEMS: DropdownItem[] = [
-  { label: 'Islamabad Delivery', to: '/menus/islamabad' },
-  { label: 'Lahore Delivery', to: '/menus/lahore' },
-  { label: 'Khyber Spice Box', to: '/menus/peshawar' },
+  { label: 'Call (614) 275-2022', to: '/locations/takeout-delivery' },
+  { label: 'DoorDash Delivery', to: '/locations/takeout-delivery' },
+  { label: 'Uber Eats / Grubhub', to: '/locations/takeout-delivery' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -209,14 +204,14 @@ export const Navbar: React.FC = () => {
               {renderDesktopDropdown('order', ORDER_ITEMS, true)}
             </div>
             <a
-              href="https://instagram.com"
+              href="https://www.facebook.com/jazba.com.pk/videos/now-open-to-the-public-dera-khyber-columbus-oh-usa/1495742195292842/"
               target="_blank"
               rel="noreferrer"
-              aria-label="Instagram"
+              aria-label="Dera Khyber Columbus Facebook Video"
               className="nav-link-item"
               style={{ paddingLeft: '0.2rem' }}
             >
-              <Instagram size={17} strokeWidth={1.6} />
+              <FacebookIcon size={17} strokeWidth={1.6} />
             </a>
           </nav>
         </motion.div>

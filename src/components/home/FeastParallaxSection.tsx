@@ -99,6 +99,7 @@ export const FeastParallaxSection: React.FC = () => {
           }}
         >
           <img
+            decoding="async"
             src="/images/feast-left.jpg"
             alt="Spiced appetizers and chapli kebabs under neon ambient light"
             style={{ width: '100%', aspectRatio: '3 / 4', objectFit: 'cover' }}
@@ -118,6 +119,7 @@ export const FeastParallaxSection: React.FC = () => {
           }}
         >
           <img
+            decoding="async"
             src="/images/feast-tongs.jpg"
             alt="Brass tongs turning marbled prime steak over glowing embers"
             style={{ width: '100%', aspectRatio: '3 / 4', objectFit: 'cover' }}
@@ -137,6 +139,7 @@ export const FeastParallaxSection: React.FC = () => {
           }}
         >
           <img
+            decoding="async"
             src="/images/feast-martini.jpg"
             alt="Golden saffron dirty martini pouring into chilled crystal coupe"
             style={{ width: '100%', aspectRatio: '3 / 4', objectFit: 'cover' }}
@@ -179,7 +182,7 @@ export const FeastParallaxSection: React.FC = () => {
               marginTop: '0.2rem',
             }}
           >
-            PESHAWAR · ISB
+            PESHAWAR · COLUMBUS OH
           </span>
         </motion.div>
       </div>

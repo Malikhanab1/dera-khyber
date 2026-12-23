@@ -9,7 +9,7 @@ interface VisitUsSectionProps {
 }
 
 export const VisitUsSection: React.FC<VisitUsSectionProps> = ({ onOpenReserve }) => {
-  const [selectedSlug, setSelectedSlug] = useState('lahore');
+  const [selectedSlug, setSelectedSlug] = useState('columbus');
   const activeLoc = LOCATIONS.find((l) => l.slug === selectedSlug) || LOCATIONS[0];
 
   return (
@@ -136,9 +136,9 @@ export const VisitUsSection: React.FC<VisitUsSectionProps> = ({ onOpenReserve })
             </div>
 
             <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1rem', color: 'var(--text-cream-muted)', lineHeight: 1.6 }}>
-              <div>Tel: <span style={{ color: 'var(--text-cream)' }}>{activeLoc.phone}</span></div>
-              <div>Reservations: <span style={{ color: 'var(--text-cream)' }}>{activeLoc.email}</span></div>
-              <div>Private Events: <span style={{ color: 'var(--text-cream)' }}>events@derakhyber.com</span></div>
+              <div>Call: <a href={`tel:${activeLoc.phone.replace(/\D/g, '')}`} style={{ color: 'var(--text-cream)', textDecoration: 'underline', textDecorationColor: 'rgba(182,127,48,0.6)' }}>{activeLoc.phone}</a></div>
+              <div>Email: <span style={{ color: 'var(--text-cream)' }}>{activeLoc.email}</span></div>
+              <div>Catering: <span style={{ color: 'var(--text-cream)' }}>catering@derakhybercolumbus.com</span></div>
             </div>
           </div>
 

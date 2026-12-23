@@ -222,7 +222,7 @@ export const LocationMap: React.FC<LocationMapProps> = ({
           fontFamily: 'Marcellus, serif',
         }}
       >
-        N · 33°41&apos;
+        N · 39°57&apos; · W 83°07&apos;
       </div>
     </div>
   );
