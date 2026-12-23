@@ -133,6 +133,7 @@ export const HeroSection: React.FC = () => {
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-label={paused ? 'Play grill ambiance animation' : 'Pause grill ambiance animation'}
+          className="hero-pause-btn"
           style={{
             position: 'absolute',
             right: '1.8rem',
@@ -168,6 +169,10 @@ export const HeroSection: React.FC = () => {
           .hero-center-emblem {
             width: 56px !important;
             height: 56px !important;
+          }
+          .hero-pause-btn {
+            bottom: 4.5rem !important;
+            right: 1rem !important;
           }
         }
       `}</style>

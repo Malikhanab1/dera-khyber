@@ -32,7 +32,7 @@ const LOCATION_ITEMS: DropdownItem[] = [
 const ABOUT_ITEMS: DropdownItem[] = [
   { label: 'Careers', to: '/careers' },
   { label: 'Team', to: '/ourteam' },
-  { label: 'EduKhyber', to: '/educotetion' },
+  { label: 'EduKhyber', to: '/edukhyber' },
   { label: 'Press', to: '/press' },
   { label: "What's New", to: '/whatsnew' },
   { label: 'Gift Cards', to: '/our-locations' },
@@ -113,7 +113,7 @@ export const Navbar: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: '24px',
+            top: '32px',
             left: 'var(--frame-inset)',
             pointerEvents: 'none',
             zIndex: 8,
@@ -125,7 +125,7 @@ export const Navbar: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: '24px',
+            top: '32px',
             right: 'var(--frame-inset)',
             pointerEvents: 'none',
             zIndex: 8,
@@ -143,9 +143,9 @@ export const Navbar: React.FC = () => {
         {/* Desktop Nav Grid */}
         <motion.div
           className="site-header__inner"
-          initial={{ opacity: 0 }}
+          initial={{ opacity: 0.92 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, delay: 0.15 }}
+          transition={{ duration: 0.45 }}
         >
           {/* Left Cluster */}
           <nav className="site-header__nav-left" aria-label="Primary left navigation">
