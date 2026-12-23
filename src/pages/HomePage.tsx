@@ -6,6 +6,7 @@ import { LocationsGridSection } from '../components/home/LocationsGridSection';
 import { WhatsNewCarousel } from '../components/home/WhatsNewCarousel';
 import { ExperienceTabsSection } from '../components/home/ExperienceTabsSection';
 import { SplitFeatureSection } from '../components/home/SplitFeatureSection';
+import { SocialHubSection } from '../components/home/SocialHubSection';
 import { FeastParallaxSection } from '../components/home/FeastParallaxSection';
 import { PressGridSection } from '../components/home/PressGridSection';
 import { VisitUsSection } from '../components/home/VisitUsSection';
@@ -43,6 +44,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenReserve }) => {
         buttons={[{ label: 'Order Catering', to: '/events' }]}
       />
       <FeastParallaxSection />
+      <SocialHubSection />
       <PressGridSection />
       <VisitUsSection onOpenReserve={(slug) => onOpenReserve(slug)} />
     </>
