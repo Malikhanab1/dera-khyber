@@ -433,7 +433,7 @@ export const LOCATIONS: LocationInfo[] = [
         name: 'Jewels of the Sea Bar',
         capacity: '22 Guests',
         description: 'Raw ice bar showcasing fresh Arabian Sea shellfish alongside chilled elixirs.',
-        image: '/images/press-4.png',
+        image: '/images/press-4.jpg',
       },
       {
         name: 'Private Ember Suite',

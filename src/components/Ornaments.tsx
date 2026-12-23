@@ -45,8 +45,9 @@ export const KhyberEmblem: React.FC<EmblemProps> = ({
           fill={circleFill}
           stroke={color}
           strokeWidth="1.5"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
+          strokeDasharray="190"
+          initial={{ strokeDashoffset: 190 }}
+          animate={{ strokeDashoffset: 0 }}
           transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
         />
         <motion.circle
@@ -56,8 +57,9 @@ export const KhyberEmblem: React.FC<EmblemProps> = ({
           stroke={strokeColor}
           strokeWidth="0.9"
           strokeOpacity="0.85"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
+          strokeDasharray="160"
+          initial={{ strokeDashoffset: 160 }}
+          animate={{ strokeDashoffset: 0 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         />
         <motion.path
@@ -65,8 +67,9 @@ export const KhyberEmblem: React.FC<EmblemProps> = ({
           stroke={strokeColor}
           strokeWidth="1.35"
           strokeLinejoin="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 1 }}
+          strokeDasharray="140"
+          initial={{ strokeDashoffset: 140, opacity: 0 }}
+          animate={{ strokeDashoffset: 0, opacity: 1 }}
           transition={{ duration: 1.05, delay: 0.25 }}
         />
         <motion.path
@@ -74,8 +77,9 @@ export const KhyberEmblem: React.FC<EmblemProps> = ({
           stroke={strokeColor}
           strokeWidth="1.1"
           strokeLinejoin="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 0.9 }}
+          strokeDasharray="140"
+          initial={{ strokeDashoffset: 140, opacity: 0 }}
+          animate={{ strokeDashoffset: 0, opacity: 0.9 }}
           transition={{ duration: 1.05, delay: 0.38 }}
         />
         <motion.circle

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Pause, Play } from 'lucide-react';
-import { KhyberEmblem } from './Ornaments';
+import { KhyberEmblem } from '../Ornaments';
 
 export const HeroSection: React.FC = () => {
   const [paused, setPaused] = useState(false);
