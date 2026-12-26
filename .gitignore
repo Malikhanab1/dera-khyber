@@ -2,6 +2,8 @@ node_modules
 dist
 dist-ssr
 *.local
+*.tsbuildinfo
+dera-khyber-restaurant/
 .DS_Store
 .env
 .env.*

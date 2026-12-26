@@ -58,7 +58,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         engraving: 'handi',
         callout: {
           name: 'Beef & Lamb Nihari',
-          price: '$18.99 – $19.99',
+          price: '$17.99 – $19.99',
           badge: 'Guest Favorite',
           description:
             'Slow-cooked, richly spiced bone-in beef or lamb stew simmered for hours until fork-tender, garnished with fresh cilantro and julienned ginger.',
@@ -139,11 +139,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
             name: 'Chicken Qorma',
             price: '$15.99',
             description: 'Silky slow-braised curry steeped in toasted whole spices and caramelized onion.',
-          },
-          {
-            name: 'Beef Nihari',
-            price: '$17.99',
-            description: 'Rich bone-in beef gravy crowned with fresh julienned ginger, cilantro, and lemon.',
           },
           {
             name: 'Goat Korma / Aloo Keema',
@@ -285,14 +280,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   },
 ];
 
-export const EDUCOTETION_CUTS = [
+export const DISH_GUIDE_ITEMS = [
   {
     id: 'nihari',
     name: 'Beef & Lamb Nihari',
     urdu: 'نہاری',
     aka: 'Slow-Braised Overnight Stew',
     bestCooked: 'Low & slow until melt-in-your-mouth tender',
-    marbling: 'Rich & Velvety',
+    style: 'Rich & Velvety',
     description:
       'One of Pakistan’s most beloved culinary treasures. Bone-in beef or lamb simmers slowly with warming spices and is crowned tableside with crisp cilantro, fresh lime, and julienned ginger.',
   },
@@ -302,7 +297,7 @@ export const EDUCOTETION_CUTS = [
     urdu: 'سیخ و چپلی کباب',
     aka: 'Authentic Khyber BBQ',
     bestCooked: 'Charcoal skewers & hot iron tawa',
-    marbling: 'Juicy & Hand-Spiced',
+    style: 'Juicy & Hand-Spiced',
     description:
       'Rooted in the flavors of the Khyber region: minced beef, lamb, or chicken folded with toasted coriander, green chili, fresh herbs, and warm aromatic spices.',
   },
@@ -312,7 +307,7 @@ export const EDUCOTETION_CUTS = [
     urdu: 'کڑاہی',
     aka: 'Blazing Iron-Wok Classic',
     bestCooked: 'High-heat sear with fresh tomatoes & ginger',
-    marbling: 'Bright & Savory',
+    style: 'Bright & Savory',
     description:
       'Cooked fast and fragrant in a heavy kadai so blistered tomatoes, fresh green chili, and crushed spices cling vibrantly to tender meat.',
   },
@@ -322,7 +317,7 @@ export const EDUCOTETION_CUTS = [
     urdu: 'تندوری نان',
     aka: 'Plain · Butter · Garlic',
     bestCooked: 'Slapped fresh inside a roaring clay tandoor',
-    marbling: 'Crisp & Pillowy',
+    style: 'Crisp & Pillowy',
     description:
       'Baked fresh to order throughout the day so every bite arrives puffed, blistered, and ready to scoop rich Nihari, Haleem, and Kadai.',
   },

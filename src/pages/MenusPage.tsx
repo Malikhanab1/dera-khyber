@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, Search, Phone, X } from 'lucide-react';
 import { LOCATIONS, BUSINESS_INFO } from '../data/siteData';
@@ -8,9 +8,21 @@ import { KhyberEmblem, MenuEngraving, DottedEmblemDivider } from '../components/
 
 export const MenusPage: React.FC = () => {
   const { slug = 'columbus' } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const activeLoc = LOCATIONS.find((l) => l.slug === slug) || LOCATIONS[0];
-  const [activeCategoryId, setActiveCategoryId] = useState(MENU_CATEGORIES[0].id);
+  const initialTab = searchParams.get('tab');
+  const validInitialTab = MENU_CATEGORIES.some((c) => c.id === initialTab)
+    ? (initialTab as string)
+    : MENU_CATEGORIES[0].id;
+  const [activeCategoryId, setActiveCategoryId] = useState(validInitialTab);
   const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    const tabParam = searchParams.get('tab');
+    if (tabParam && MENU_CATEGORIES.some((c) => c.id === tabParam)) {
+      setActiveCategoryId(tabParam);
+    }
+  }, [searchParams]);
 
   const activeCategory = MENU_CATEGORIES.find((c) => c.id === activeCategoryId) || MENU_CATEGORIES[0];
 
@@ -54,7 +66,7 @@ export const MenusPage: React.FC = () => {
             <span style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem, 3.6vw, 3rem)', letterSpacing: '0.14em', color: 'var(--text-cream)' }}>
               DERA
             </span>
-            <KhyberEmblem size={42} color="#b67f30" filled animated />
+            <KhyberEmblem size={42} color="var(--gold)" filled animated />
             <span style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem, 3.6vw, 3rem)', letterSpacing: '0.14em', color: 'var(--text-cream)' }}>
               KHYBER
             </span>
@@ -76,7 +88,7 @@ export const MenusPage: React.FC = () => {
 
           <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', color: 'var(--text-cream-muted)', margin: '0 auto 2.2rem', maxWidth: '580px' }}>
             {BUSINESS_INFO.fullAddress} · Call{' '}
-            <a href={BUSINESS_INFO.phoneHref} style={{ color: '#e0b363', textDecoration: 'underline' }}>
+            <a href={BUSINESS_INFO.phoneHref} style={{ color: 'var(--gold-bright)', textDecoration: 'underline' }}>
               {BUSINESS_INFO.phone}
             </a>{' '}
             for pickup &amp; catering
@@ -113,13 +125,13 @@ export const MenusPage: React.FC = () => {
             <Link to="/reservations" className="btn-cream" style={{ padding: '0.65rem 1.35rem', fontSize: '0.82rem' }}>
               Reserve a Table
             </Link>
-            <a href={BUSINESS_INFO.doordashUrl} target="_blank" rel="noreferrer" className="btn-gold-outline" style={{ padding: '0.65rem 1.2rem', fontSize: '0.8rem' }}>
+            <a href={BUSINESS_INFO.doordashUrl} target="_blank" rel="noopener noreferrer" className="btn-gold-outline" style={{ padding: '0.65rem 1.2rem', fontSize: '0.8rem' }}>
               DoorDash
             </a>
-            <a href={BUSINESS_INFO.ubereatsUrl} target="_blank" rel="noreferrer" className="btn-gold-outline" style={{ padding: '0.65rem 1.2rem', fontSize: '0.8rem' }}>
+            <a href={BUSINESS_INFO.ubereatsUrl} target="_blank" rel="noopener noreferrer" className="btn-gold-outline" style={{ padding: '0.65rem 1.2rem', fontSize: '0.8rem' }}>
               Uber Eats
             </a>
-            <a href={BUSINESS_INFO.grubhubUrl} target="_blank" rel="noreferrer" className="btn-gold-outline" style={{ padding: '0.65rem 1.2rem', fontSize: '0.8rem' }}>
+            <a href={BUSINESS_INFO.grubhubUrl} target="_blank" rel="noopener noreferrer" className="btn-gold-outline" style={{ padding: '0.65rem 1.2rem', fontSize: '0.8rem' }}>
               Grubhub
             </a>
           </div>
@@ -156,6 +168,7 @@ export const MenusPage: React.FC = () => {
                     onClick={() => {
                       setActiveCategoryId(cat.id);
                       setQuery('');
+                      setSearchParams(cat.id === MENU_CATEGORIES[0].id ? {} : { tab: cat.id }, { replace: true });
                     }}
                     style={{
                       position: 'relative',
@@ -187,7 +200,7 @@ export const MenusPage: React.FC = () => {
               })}
             </div>
 
-            <DottedEmblemDivider color="#b67f30" emblemSize={30} />
+            <DottedEmblemDivider color="var(--gold)" emblemSize={30} />
 
             {/* Live Search Bar + Anchor Sub-Nav */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.3rem', margin: '1.8rem 0 2.4rem' }}>
@@ -208,7 +221,7 @@ export const MenusPage: React.FC = () => {
                   style={{
                     width: '100%',
                     padding: '0.78rem 2.4rem 0.78rem 2.7rem',
-                    border: '1px solid #b67f30',
+                    border: '1px solid var(--gold)',
                     background: 'rgba(255,255,255,0.45)',
                     color: '#141210',
                     fontFamily: 'var(--font-serif)',
@@ -259,7 +272,7 @@ export const MenusPage: React.FC = () => {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '0.55rem',
-                    border: '1px solid #b67f30',
+                    border: '1px solid var(--gold)',
                     padding: '0.65rem 1.4rem',
                     fontSize: '0.8rem',
                     letterSpacing: '0.14em',
@@ -267,7 +280,7 @@ export const MenusPage: React.FC = () => {
                     color: '#2c2214',
                   }}
                 >
-                  <Download size={14} color="#b67f30" />
+                  <Download size={14} color="var(--gold)" />
                   Print {activeCategory.label}
                 </button>
                 <a

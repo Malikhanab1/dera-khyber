@@ -74,7 +74,7 @@ export const EventsPage: React.FC = () => {
             <div className="events-room-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.35rem' }}>
               {loc.eventRooms.map((room) => (
                 <div key={room.name} style={{ border: '1px solid rgba(182,127,48,0.45)', background: '#070605', overflow: 'hidden' }}>
-                  <img src={room.image} alt={room.name} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
+                  <img loading="lazy" decoding="async" src={room.image} alt={room.name} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
                   <div style={{ padding: '1.4rem' }}>
                     <div style={{ fontSize: '0.76rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--gold-light)', marginBottom: '0.35rem' }}>
                       {room.guests}

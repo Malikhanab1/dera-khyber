@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, Check } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { submitNewsletter } from '../lib/submissions';
 
 interface NewsletterBarProps {
   prompt?: string;
@@ -17,15 +18,48 @@ export const NewsletterBar: React.FC<NewsletterBarProps> = ({
   const [selectedLoc, setSelectedLoc] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [demoMode, setDemoMode] = useState(false);
   const [error, setError] = useState('');
+  const comboRef = useRef<HTMLDivElement>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (!dropdownOpen) return;
+    const onOutside = (e: MouseEvent) => {
+      if (comboRef.current && !comboRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDropdownOpen(false);
+    };
+    document.addEventListener('mousedown', onOutside);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onOutside);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [dropdownOpen]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     if (!email.trim() || !email.includes('@')) {
       setError('Please enter a valid email address.');
       return;
     }
     setError('');
+    setSubmitting(true);
+    const res = await submitNewsletter({
+      email: email.trim(),
+      preference: selectedLoc || undefined,
+    });
+    setSubmitting(false);
+    if (!res.ok) {
+      setError(res.error || 'Could not subscribe. Please try again.');
+      return;
+    }
+    setDemoMode(res.mode === 'demo');
     setSubmitted(true);
     setTimeout(() => {
       setEmail('');
@@ -82,7 +116,7 @@ export const NewsletterBar: React.FC<NewsletterBarProps> = ({
           />
 
           {/* Custom Combobox Location Picker */}
-          <div style={{ position: 'relative', borderLeft: '1px solid rgba(182,127,48,0.55)' }}>
+          <div ref={comboRef} style={{ position: 'relative', borderLeft: '1px solid rgba(194,138,54,0.55)' }}>
             <button
               type="button"
               role="combobox"
@@ -103,7 +137,7 @@ export const NewsletterBar: React.FC<NewsletterBarProps> = ({
               <span>{selectedLoc || 'Select preference'}</span>
               <ChevronDown
                 size={15}
-                color="#b67f30"
+                color="var(--gold)"
                 style={{
                   transform: dropdownOpen ? 'rotate(180deg)' : 'none',
                   transition: 'transform 0.25s ease',
@@ -134,7 +168,7 @@ export const NewsletterBar: React.FC<NewsletterBarProps> = ({
                   }}
                 >
                   {LOCATION_OPTIONS.map((loc) => (
-                    <li key={loc}>
+                    <li key={loc} role="option" aria-selected={selectedLoc === loc}>
                       <button
                         type="button"
                         onClick={() => {
@@ -161,6 +195,7 @@ export const NewsletterBar: React.FC<NewsletterBarProps> = ({
 
           <button
             type="submit"
+            disabled={submitting}
             className="btn-ochre"
             style={{
               minWidth: '148px',
@@ -168,12 +203,15 @@ export const NewsletterBar: React.FC<NewsletterBarProps> = ({
               borderRight: 'none',
               borderBottom: 'none',
               borderLeft: '1px solid var(--gold)',
+              opacity: submitting ? 0.72 : 1,
             }}
           >
             {submitted ? (
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
                 <Check size={16} /> Joined
               </span>
+            ) : submitting ? (
+              'Joining…'
             ) : (
               'Sign Up'
             )}
@@ -198,7 +236,9 @@ export const NewsletterBar: React.FC<NewsletterBarProps> = ({
               exit={{ opacity: 0 }}
               style={{ color: 'var(--gold-bright)', fontSize: '0.86rem', marginTop: '0.65rem' }}
             >
-              Welcome to the table. You are subscribed to Dera Khyber updates.
+              {demoMode
+                ? 'Demo preview — newsletter backend not yet connected.'
+                : 'Welcome to the table. You are subscribed to Dera Khyber updates.'}
             </motion.p>
           )}
         </AnimatePresence>

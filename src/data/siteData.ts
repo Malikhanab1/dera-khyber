@@ -249,7 +249,7 @@ export const LOCATIONS: LocationInfo[] = [
     phone: '(614) 275-2022',
     email: 'derakhyber410@gmail.com',
     accent: 'gold',
-    accentHex: '#b67f30',
+    accentHex: '#c28a36',
     hours: [{ label: 'Catering Orders', time: 'Daily · Advance Notice Appreciated' }],
     streetLabelA: 'Industrial Mile Rd',
     streetLabelB: 'Georgesville Rd',
@@ -564,6 +564,15 @@ export const PRESS_ARTICLES: PressArticle[] = [
     date: 'Delivery Pick',
     excerpt: 'From Chicken & Lamb Karahi to Chicken Qorma and fresh Roti, every dish travels hot.',
     url: BUSINESS_INFO.ubereatsUrl,
+  },
+  {
+    id: 'grubhub-delivery',
+    publication: 'Grubhub',
+    headline: 'Family Feasts, Biryani & Fresh Garlic Naan via Grubhub',
+    image: '/images/press-3.jpg',
+    date: 'West Columbus',
+    excerpt: 'Order generous halal platters and catering trays straight to your door across Columbus 43228.',
+    url: BUSINESS_INFO.grubhubUrl,
   },
 ];
 

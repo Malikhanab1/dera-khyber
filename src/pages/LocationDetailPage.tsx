@@ -228,7 +228,7 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ onOpenRe
           <div className="loc-events-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem' }}>
             {loc.eventRooms.map((room) => (
               <div key={room.name} style={{ border: '1px solid var(--gold)', background: '#070605', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                <img src={room.image} alt={room.name} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
+                <img loading="lazy" decoding="async" src={room.image} alt={room.name} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
                 <div style={{ padding: '1.6rem', textAlign: 'center', flex: 1, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                   <span style={{ fontSize: '0.78rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>{room.guests}</span>
                   <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', margin: 0, fontWeight: 400 }}>{room.name}</h3>
@@ -247,18 +247,18 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ onOpenRe
             The Team Behind It All
           </h2>
           <div style={{ maxWidth: '820px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-            <button type="button" onClick={() => setTeamIdx((i) => (i - 1 + TEAM_MEMBERS.length) % TEAM_MEMBERS.length)} aria-label="Previous team member" style={{ color: '#b67f30' }}>
+            <button type="button" onClick={() => setTeamIdx((i) => (i - 1 + TEAM_MEMBERS.length) % TEAM_MEMBERS.length)} aria-label="Previous team member" style={{ color: 'var(--gold)' }}>
               <ChevronLeft size={34} strokeWidth={1.2} />
             </button>
             <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1.2fr', border: '1px solid var(--gold)', background: '#070605', textAlign: 'left' }} className="team-carousel-card">
-              <img src={activeLeader.image} alt={activeLeader.name} style={{ width: '100%', height: '290px', objectFit: 'cover' }} />
+              <img loading="lazy" decoding="async" src={activeLeader.image} alt={activeLeader.name} style={{ width: '100%', height: '290px', objectFit: 'cover' }} />
               <div style={{ padding: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                 <span style={{ fontSize: '0.78rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>{activeLeader.role}</span>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', margin: '0.4rem 0 0.85rem', fontWeight: 400 }}>{activeLeader.name}</h3>
                 <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.05rem', color: 'var(--text-cream-muted)', lineHeight: 1.55, margin: 0 }}>{activeLeader.bio}</p>
               </div>
             </div>
-            <button type="button" onClick={() => setTeamIdx((i) => (i + 1) % TEAM_MEMBERS.length)} aria-label="Next team member" style={{ color: '#b67f30' }}>
+            <button type="button" onClick={() => setTeamIdx((i) => (i + 1) % TEAM_MEMBERS.length)} aria-label="Next team member" style={{ color: 'var(--gold)' }}>
               <ChevronRight size={34} strokeWidth={1.2} />
             </button>
           </div>
@@ -286,7 +286,7 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ onOpenRe
           </div>
           <div style={{ padding: '4rem 3rem', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2.4rem', margin: '0 0 1.4rem', fontWeight: 400 }}>Visit {loc.shortName}</h2>
-            <DottedEmblemDivider color="#b67f30" emblemSize={30} />
+            <DottedEmblemDivider color="var(--gold)" emblemSize={30} />
             <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.2rem', color: 'var(--gold-light)', margin: '1.6rem 0 1rem' }}>{loc.address}</p>
             {loc.hours.map((h) => (
               <p key={h.label} style={{ fontFamily: 'var(--font-serif)', fontSize: '1.08rem', margin: '0.2rem 0' }}>
@@ -329,7 +329,7 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ onOpenRe
                     }}
                   >
                     <span>{faq.q}</span>
-                    <ChevronDown size={18} color="#b67f30" style={{ transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease', flexShrink: 0 }} />
+                    <ChevronDown size={18} color="var(--gold)" style={{ transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease', flexShrink: 0 }} />
                   </button>
                   <AnimatePresence>
                     {isOpen && (

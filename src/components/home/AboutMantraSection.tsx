@@ -46,10 +46,10 @@ export const AboutMantraSection: React.FC = () => {
             background: '#030503',
           }}
         >
-          <MiniCornerFret position="tl" color="#b67f30" />
-          <MiniCornerFret position="tr" color="#b67f30" />
-          <MiniCornerFret position="bl" color="#b67f30" />
-          <MiniCornerFret position="br" color="#b67f30" />
+          <MiniCornerFret position="tl" color="var(--gold)" />
+          <MiniCornerFret position="tr" color="var(--gold)" />
+          <MiniCornerFret position="bl" color="var(--gold)" />
+          <MiniCornerFret position="br" color="var(--gold)" />
 
           <span
             style={{

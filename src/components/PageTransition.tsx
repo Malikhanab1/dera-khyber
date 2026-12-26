@@ -39,7 +39,7 @@ export const ScrollProgressBar: React.FC = () => {
         left: 0,
         right: 0,
         height: '2px',
-        background: 'linear-gradient(90deg, #8c621c 0%, #d29d4b 50%, #f1d08a 100%)',
+        background: 'linear-gradient(90deg, #8c621c 0%, var(--gold-light) 50%, #f1d08a 100%)',
         boxShadow: '0 0 10px rgba(210,157,75,0.65)',
         zIndex: 180,
         pointerEvents: 'none',

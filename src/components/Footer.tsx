@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Instagram, Facebook } from 'lucide-react';
+import { BUSINESS_INFO } from '../data/siteData';
 import { KhyberEmblem, CornerFretwork } from './Ornaments';
 import { NewsletterBar } from './NewsletterBar';
 
@@ -66,6 +67,7 @@ export const Footer: React.FC = () => {
               <div key={col.title} className="footer-col">
                 <button
                   type="button"
+                  aria-expanded={isOpen}
                   onClick={() => setOpenAcc((prev) => (prev === col.title ? null : col.title))}
                   className="footer-col__heading"
                   style={{
@@ -123,23 +125,23 @@ export const Footer: React.FC = () => {
               label: 'Facebook & IG',
               sub: '@derakhyber_restaurent',
               links: [
-                { icon: 'fb', href: 'https://www.facebook.com/profile.php?id=61597712739772', label: 'Official Facebook' },
-                { icon: 'ig', href: 'https://www.instagram.com/derakhyber_restaurent/reels/', label: 'Instagram Reels' },
+                { icon: 'fb', href: BUSINESS_INFO.facebookUrl, label: 'Official Facebook' },
+                { icon: 'ig', href: BUSINESS_INFO.instagramUrl, label: 'Instagram Reels' },
               ],
             },
             {
               label: 'TikTok & Shorts',
               sub: 'Reels & Grill Clips',
               links: [
-                { icon: 'tt', href: 'https://www.tiktok.com/@derakhyber_restaurent', label: 'TikTok' },
-                { icon: 'yt', href: 'https://www.youtube.com/channel/UCs4eRQwWqihJ-TwG5f0u7DQ', label: 'YouTube Channel' },
+                { icon: 'tt', href: BUSINESS_INFO.tiktokUrl, label: 'TikTok' },
+                { icon: 'yt', href: BUSINESS_INFO.youtubeUrl, label: 'YouTube Channel' },
               ],
             },
             {
               label: 'Contact Us',
-              sub: 'derakhyber410@gmail.com',
+              sub: BUSINESS_INFO.email,
               links: [
-                { icon: 'mail', href: 'mailto:derakhyber410@gmail.com', label: 'Email Dera Khyber' },
+                { icon: 'mail', href: `mailto:${BUSINESS_INFO.email}`, label: 'Email Dera Khyber' },
               ],
             },
           ].map((soc) => (
@@ -164,7 +166,7 @@ export const Footer: React.FC = () => {
                     key={lk.label}
                     href={lk.href}
                     target={lk.href.startsWith('http') ? '_blank' : undefined}
-                    rel={lk.href.startsWith('http') ? 'noreferrer' : undefined}
+                    rel={lk.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                     aria-label={lk.label}
                     title={lk.label}
                     style={{ color: 'var(--gold-light)', fontSize: '0.82rem', fontWeight: 700, letterSpacing: '0.06em' }}
@@ -202,17 +204,17 @@ export const Footer: React.FC = () => {
         >
           <span className="footer-wordmark">DERA</span>
           <div className="footer-emblem-glow">
-            <KhyberEmblem size={116} color="#d29d4b" bgColor="#000" />
+            <KhyberEmblem size={116} color="var(--gold-light)" bgColor="#000" />
           </div>
           <span className="footer-wordmark">KHYBER</span>
         </div>
 
         {/* Bottom-left & Bottom-right corner fretwork lattice matching tail_08.jpg */}
         <div style={{ position: 'absolute', bottom: 0, left: 0 }}>
-          <CornerFretwork position="bl" size={38} color="#b67f30" />
+          <CornerFretwork position="bl" size={38} color="var(--gold)" />
         </div>
         <div style={{ position: 'absolute', bottom: 0, right: 0 }}>
-          <CornerFretwork position="br" size={38} color="#b67f30" />
+          <CornerFretwork position="br" size={38} color="var(--gold)" />
         </div>
       </div>
 
@@ -232,7 +234,7 @@ export const Footer: React.FC = () => {
             fontSize: '0.88rem',
             letterSpacing: '0.24em',
             textTransform: 'uppercase',
-            color: '#d29d4b',
+            color: 'var(--gold-light)',
             textShadow: '0 0 14px rgba(182,127,48,0.45)',
           }}
         >
@@ -258,14 +260,14 @@ export const Footer: React.FC = () => {
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}>
             © Dera Khyber 2026
-            <span style={{ color: '#b67f30' }}>◆</span>
+            <span style={{ color: 'var(--gold)' }}>◆</span>
             <Link to="/our-locations" style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}>
               (614) 275-2022
             </Link>
           </span>
           <div style={{ display: 'flex', gap: '1.6rem', alignItems: 'center' }}>
             <Link to="/privacypolicy" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
-              <span style={{ color: '#b67f30' }}>◆</span>
+              <span style={{ color: 'var(--gold)' }}>◆</span>
               Privacy Policy
             </Link>
           </div>
@@ -279,7 +281,7 @@ export const Footer: React.FC = () => {
           line-height: 0.9;
           letter-spacing: 0.05em;
           color: transparent;
-          -webkit-text-stroke: 1.4px #d29d4b;
+          -webkit-text-stroke: 1.4px var(--gold-light);
           text-transform: uppercase;
           filter: drop-shadow(0 0 18px rgba(182, 127, 48, 0.42));
           white-space: nowrap;

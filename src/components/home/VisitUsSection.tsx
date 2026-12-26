@@ -103,7 +103,7 @@ export const VisitUsSection: React.FC<VisitUsSectionProps> = ({ onOpenReserve })
             })}
           </div>
 
-          <DottedEmblemDivider color="#b67f30" emblemSize={34} />
+          <DottedEmblemDivider color="var(--gold)" emblemSize={34} />
 
           {/* Active Location Information */}
           <div style={{ margin: '2rem 0 2.4rem', maxWidth: '460px' }}>

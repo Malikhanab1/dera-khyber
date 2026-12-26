@@ -115,15 +115,15 @@ export const AboutUsPage: React.FC = () => {
 
           <div style={{ position: 'relative', zIndex: 2, maxWidth: '820px' }}>
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} style={{ display: 'inline-flex', marginBottom: '1.25rem' }}>
-              <KhyberEmblem size={64} color="#d29d4b" bgColor="#000" animated />
+              <KhyberEmblem size={64} color="var(--gold-light)" bgColor="#000" animated />
             </motion.div>
-            <p style={{ fontSize: '0.82rem', letterSpacing: '0.28em', textTransform: 'uppercase', color: '#d29d4b', margin: '0 0 0.7rem' }}>
+            <p style={{ fontSize: '0.82rem', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--gold-light)', margin: '0 0 0.7rem' }}>
               Our Story · Columbus, Ohio
             </p>
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.6rem, 5.4vw, 4.6rem)', lineHeight: 1.08, margin: '0 0 1rem', fontWeight: 400 }}>
               A Tradition of Flavor,<br />Fire &amp; Hospitality
             </h1>
-            <p dir="rtl" lang="ur" style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', color: '#e0b363', margin: '0 0 2rem' }}>
+            <p dir="rtl" lang="ur" style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', color: 'var(--gold-bright)', margin: '0 0 2rem' }}>
               درہ خیبر ریسٹورنٹ — ہماری کہانی
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center' }}>
@@ -151,7 +151,7 @@ export const AboutUsPage: React.FC = () => {
             }}
             className="about-split-text"
           >
-            <span style={{ fontSize: '0.78rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#d29d4b', marginBottom: '0.8rem' }}>
+            <span style={{ fontSize: '0.78rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--gold-light)', marginBottom: '0.8rem' }}>
               Welcome to Our Table
             </span>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 3.2vw, 3rem)', margin: '0 0 1.4rem', fontWeight: 400, lineHeight: 1.2 }}>
@@ -201,7 +201,7 @@ export const AboutUsPage: React.FC = () => {
               }}
               className="about-stat-cell"
             >
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 3.2vw, 2.8rem)', color: '#d29d4b', marginBottom: '0.4rem' }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 3.2vw, 2.8rem)', color: 'var(--gold-light)', marginBottom: '0.4rem' }}>
                 {st.big}
               </div>
               <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.08rem', color: 'var(--text-cream-muted)' }}>
@@ -216,7 +216,7 @@ export const AboutUsPage: React.FC = () => {
       <section className="stroke-full" style={{ padding: '5.5rem 0' }}>
         <div className="inner-frame" style={{ padding: '0 3rem' }}>
           <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-            <span style={{ fontSize: '0.78rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: '#d29d4b' }}>
+            <span style={{ fontSize: '0.78rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>
               What Defines Us
             </span>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.1rem, 3.6vw, 3.2rem)', margin: '0.5rem 0 0', fontWeight: 400 }}>
@@ -242,7 +242,7 @@ export const AboutUsPage: React.FC = () => {
               >
                 <div style={{ position: 'absolute', top: 0, left: 0 }}><CornerFretwork position="tl" size={20} /></div>
                 <div style={{ position: 'absolute', bottom: 0, right: 0 }}><CornerFretwork position="br" size={20} /></div>
-                <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', color: '#b67f30' }}>{pillar.num}</span>
+                <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', color: 'var(--gold)' }}>{pillar.num}</span>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.38rem', margin: '0.6rem 0 0.85rem', fontWeight: 400, color: '#efe8db' }}>
                   {pillar.title}
                 </h3>
@@ -280,12 +280,12 @@ export const AboutUsPage: React.FC = () => {
                     width: '13px',
                     height: '13px',
                     borderRadius: '50%',
-                    background: '#d29d4b',
+                    background: 'var(--gold-light)',
                     boxShadow: '0 0 14px rgba(210,157,75,0.8)',
                     border: '2px solid #000',
                   }}
                 />
-                <span style={{ fontSize: '0.76rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#d29d4b' }}>
+                <span style={{ fontSize: '0.76rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>
                   {step.era}
                 </span>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.65rem', margin: '0.35rem 0 0.6rem', fontWeight: 400 }}>
@@ -329,9 +329,9 @@ export const AboutUsPage: React.FC = () => {
       {/* Guest Praise Rotator */}
       <section className="stroke-full" style={{ padding: '5.5rem 0', textAlign: 'center' }}>
         <div className="inner-frame" style={{ padding: '0 2.5rem', maxWidth: '860px', margin: '0 auto' }}>
-          <DottedEmblemDivider color="#b67f30" emblemSize={32} />
+          <DottedEmblemDivider color="var(--gold)" emblemSize={32} />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1.5rem', margin: '2.8rem 0' }}>
-            <button type="button" onClick={() => setQuoteIdx((i) => (i - 1 + PRAISE.length) % PRAISE.length)} aria-label="Previous testimonial" style={{ color: '#b67f30' }}>
+            <button type="button" onClick={() => setQuoteIdx((i) => (i - 1 + PRAISE.length) % PRAISE.length)} aria-label="Previous testimonial" style={{ color: 'var(--gold)' }}>
               <ChevronLeft size={32} strokeWidth={1.2} />
             </button>
             <div style={{ flex: 1, minHeight: '140px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
@@ -346,19 +346,19 @@ export const AboutUsPage: React.FC = () => {
                   <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: 'clamp(1.3rem, 2.2vw, 1.85rem)', lineHeight: 1.48, color: '#efe8db', margin: '0 0 1rem' }}>
                     {currentQuote.quote}
                   </p>
-                  <span style={{ fontSize: '0.82rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#d29d4b' }}>
+                  <span style={{ fontSize: '0.82rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>
                     {currentQuote.author}
                   </span>
                 </motion.div>
               </AnimatePresence>
             </div>
-            <button type="button" onClick={() => setQuoteIdx((i) => (i + 1) % PRAISE.length)} aria-label="Next testimonial" style={{ color: '#b67f30' }}>
+            <button type="button" onClick={() => setQuoteIdx((i) => (i + 1) % PRAISE.length)} aria-label="Next testimonial" style={{ color: 'var(--gold)' }}>
               <ChevronRight size={32} strokeWidth={1.2} />
             </button>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center', marginTop: '1.2rem' }}>
             <Link to="/reservations" className="btn-cream">Book a Table</Link>
-            <a href={BUSINESS_INFO.facebookVideoUrl} target="_blank" rel="noreferrer" className="btn-gold-outline">
+            <a href={BUSINESS_INFO.facebookVideoUrl} target="_blank" rel="noopener noreferrer" className="btn-gold-outline">
               Watch Opening Video
             </a>
           </div>

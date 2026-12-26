@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
@@ -31,7 +32,7 @@ const RouteFallback: React.FC = () => (
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      color: '#d29d4b',
+      color: 'var(--gold-light)',
       fontFamily: 'var(--font-display)',
       letterSpacing: '0.24em',
       textTransform: 'uppercase',
@@ -39,6 +40,36 @@ const RouteFallback: React.FC = () => (
     }}
   >
     Loading…
+  </div>
+);
+
+const NotFoundPage: React.FC = () => (
+  <div
+    style={{
+      minHeight: '65vh',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      textAlign: 'center',
+      padding: '4rem 2rem',
+      background: '#000',
+      gap: '1.2rem',
+    }}
+  >
+    <span style={{ fontSize: '0.82rem', letterSpacing: '0.26em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>
+      404 · Page Not Found
+    </span>
+    <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.2rem, 4.5vw, 3.6rem)', margin: 0, fontWeight: 400, color: 'var(--text-cream)' }}>
+      This table isn&apos;t set yet
+    </h1>
+    <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.15rem', color: 'var(--text-cream-muted)', maxWidth: '460px', margin: 0 }}>
+      The page you&apos;re looking for doesn&apos;t exist or has moved.
+    </p>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', justifyContent: 'center', marginTop: '0.6rem' }}>
+      <Link to="/" className="btn-cream">Back to Home</Link>
+      <Link to="/menu" className="btn-gold-outline">View Menu</Link>
+    </div>
   </div>
 );
 
@@ -61,10 +92,9 @@ const AnimatedRoutes: React.FC<{ onOpenReserve: (slug?: string) => void }> = ({ 
           <Route path="/press" element={<PressPage />} />
           <Route path="/ourteam" element={<OurTeamPage />} />
           <Route path="/edukhyber" element={<EduKhyberPage />} />
-          <Route path="/educotetion" element={<EduKhyberPage />} />
           <Route path="/careers" element={<CareersPage />} />
           <Route path="/privacypolicy" element={<PrivacyPolicyPage />} />
-          <Route path="*" element={<HomePage onOpenReserve={onOpenReserve} />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </PageTransition>
     </Suspense>

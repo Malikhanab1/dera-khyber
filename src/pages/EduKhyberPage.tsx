@@ -1,5 +1,5 @@
 import React from 'react';
-import { EDUCOTETION_CUTS } from '../data/menuData';
+import { DISH_GUIDE_ITEMS } from '../data/menuData';
 import { KhyberEmblem, DottedEmblemDivider } from '../components/Ornaments';
 
 export const EduKhyberPage: React.FC = () => {
@@ -8,7 +8,7 @@ export const EduKhyberPage: React.FC = () => {
       <section className="stroke-full" style={{ padding: '5.5rem 0', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div className="inner-frame" style={{ padding: '0 2rem', position: 'relative', zIndex: 2 }}>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.25rem' }}>
-            <KhyberEmblem size={64} color="#b67f30" bgColor="#000" animated />
+            <KhyberEmblem size={64} color="var(--gold)" bgColor="#000" animated />
           </div>
           <span style={{ fontSize: '0.82rem', letterSpacing: '0.26em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>
             Authentic Flavors · Columbus, OH
@@ -24,23 +24,23 @@ export const EduKhyberPage: React.FC = () => {
 
       <div className="inner-frame" style={{ padding: '4.5rem 3rem 0' }}>
         <div className="edu-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '2rem' }}>
-          {EDUCOTETION_CUTS.map((cut) => (
-            <article key={cut.id} style={{ border: '1px solid var(--gold)', padding: '6px', background: '#060504' }}>
-              <div style={{ border: '1px solid rgba(182,127,48,0.45)', padding: '2.2rem', height: '100%' }}>
+          {DISH_GUIDE_ITEMS.map((dish) => (
+            <article key={dish.id} style={{ border: '1px solid var(--gold)', padding: '6px', background: '#060504' }}>
+              <div style={{ border: '1px solid rgba(194,138,54,0.45)', padding: '2.2rem', height: '100%' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '1rem', marginBottom: '0.6rem' }}>
-                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', margin: 0, fontWeight: 400 }}>{cut.name}</h2>
-                  <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.45rem', color: 'var(--gold-light)' }}>{cut.urdu}</span>
+                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', margin: 0, fontWeight: 400 }}>{dish.name}</h2>
+                  <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.45rem', color: 'var(--gold-light)' }}>{dish.urdu}</span>
                 </div>
                 <p style={{ fontSize: '0.78rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--gold)', margin: '0 0 1.2rem' }}>
-                  {cut.aka}
+                  {dish.aka}
                 </p>
-                <DottedEmblemDivider color="#b67f30" emblemSize={24} />
+                <DottedEmblemDivider color="var(--gold)" emblemSize={24} />
                 <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.12rem', lineHeight: 1.6, color: 'rgba(239,232,219,0.88)', margin: '1.4rem 0' }}>
-                  {cut.description}
+                  {dish.description}
                 </p>
-                <div style={{ fontSize: '0.9rem', color: 'var(--text-cream-muted)', borderTop: '1px solid rgba(182,127,48,0.28)', paddingTop: '1rem' }}>
-                  <div><strong style={{ color: 'var(--gold-light)' }}>Best Cooked:</strong> {cut.bestCooked}</div>
-                  <div style={{ marginTop: '0.3rem' }}><strong style={{ color: 'var(--gold-light)' }}>Marbling Grade:</strong> {cut.marbling}</div>
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-cream-muted)', borderTop: '1px solid rgba(194,138,54,0.28)', paddingTop: '1rem' }}>
+                  <div><strong style={{ color: 'var(--gold-light)' }}>Best Cooked:</strong> {dish.bestCooked}</div>
+                  <div style={{ marginTop: '0.3rem' }}><strong style={{ color: 'var(--gold-light)' }}>Style:</strong> {dish.style}</div>
                 </div>
               </div>
             </article>

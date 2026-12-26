@@ -2,19 +2,21 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Instagram, Facebook as FacebookIcon, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { BUSINESS_INFO } from '../data/siteData';
 import { CornerFretwork, KhyberEmblem } from './Ornaments';
 
 interface DropdownItem {
   label: string;
   to: string;
   indented?: boolean;
+  external?: boolean;
 }
 
 const MENU_ITEMS: DropdownItem[] = [
   { label: 'Full Menu', to: '/menu' },
   { label: 'BBQ & Tandoor', to: '/menus/bbq-tandoor', indented: true },
   { label: 'Catering Trays', to: '/menus/catering' },
-  { label: 'Sweets & Drinks', to: '/menu' },
+  { label: 'Sweets & Drinks', to: '/menu?tab=desserts-drinks' },
 ];
 
 const LOCATION_ITEMS: DropdownItem[] = [
@@ -35,9 +37,11 @@ const ABOUT_ITEMS: DropdownItem[] = [
 ];
 
 const ORDER_ITEMS: DropdownItem[] = [
-  { label: 'Call (614) 275-2022', to: '/locations/takeout-delivery' },
-  { label: 'DoorDash Delivery', to: '/locations/takeout-delivery' },
-  { label: 'Uber Eats / Grubhub', to: '/locations/takeout-delivery' },
+  { label: `Call ${BUSINESS_INFO.phone}`, to: BUSINESS_INFO.phoneHref, external: true },
+  { label: 'DoorDash Delivery', to: BUSINESS_INFO.doordashUrl, external: true },
+  { label: 'Uber Eats', to: BUSINESS_INFO.ubereatsUrl, external: true },
+  { label: 'Grubhub', to: BUSINESS_INFO.grubhubUrl, external: true },
+  { label: 'Pickup & Delivery Info', to: '/locations/takeout-delivery' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -84,15 +88,27 @@ export const Navbar: React.FC = () => {
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className={`nav-dropdown-panel ${alignRight ? 'nav-dropdown-panel--right' : ''}`}
         >
-          {items.map((item) => (
-            <Link
-              key={`${key}-${item.label}`}
-              to={item.to}
-              className={`nav-dropdown-link ${item.indented ? 'nav-dropdown-link--indented' : ''}`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {items.map((item) =>
+            item.external ? (
+              <a
+                key={`${key}-${item.label}`}
+                href={item.to}
+                target={item.to.startsWith('http') ? '_blank' : undefined}
+                rel={item.to.startsWith('http') ? 'noopener noreferrer' : undefined}
+                className={`nav-dropdown-link ${item.indented ? 'nav-dropdown-link--indented' : ''}`}
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={`${key}-${item.label}`}
+                to={item.to}
+                className={`nav-dropdown-link ${item.indented ? 'nav-dropdown-link--indented' : ''}`}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
         </motion.div>
       )}
     </AnimatePresence>
@@ -133,7 +149,7 @@ export const Navbar: React.FC = () => {
 
         {/* Center Top Overlapping Rosette Emblem */}
         <Link to="/" className="nav-emblem-center" aria-label="Dera Khyber Home">
-          <KhyberEmblem size={58} color="#b67f30" bgColor="#000000" animated />
+          <KhyberEmblem size={58} color="var(--gold)" bgColor="#000000" animated />
         </Link>
 
         {/* Desktop Nav Grid */}
@@ -205,23 +221,47 @@ export const Navbar: React.FC = () => {
               {renderDesktopDropdown('order', ORDER_ITEMS, true)}
             </div>
             <a
-              href="https://www.facebook.com/profile.php?id=61597712739772"
+              href={BUSINESS_INFO.facebookUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label="Dera Khyber Official Facebook"
               className="nav-link-item"
               style={{ paddingLeft: '0.2rem' }}
             >
-              <FacebookIcon size={16} strokeWidth={1.6} />
+              <FacebookIcon size={15} strokeWidth={1.6} />
             </a>
             <a
-              href="https://www.instagram.com/derakhyber_restaurent/reels/"
+              href={BUSINESS_INFO.instagramUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label="Dera Khyber Official Instagram"
               className="nav-link-item"
             >
-              <Instagram size={16} strokeWidth={1.6} />
+              <Instagram size={15} strokeWidth={1.6} />
+            </a>
+            <a
+              href={BUSINESS_INFO.tiktokUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Dera Khyber Official TikTok"
+              className="nav-link-item"
+              title="TikTok"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+              </svg>
+            </a>
+            <a
+              href={BUSINESS_INFO.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Dera Khyber Official YouTube"
+              className="nav-link-item"
+              title="YouTube"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
             </a>
           </nav>
         </motion.div>
@@ -252,7 +292,7 @@ export const Navbar: React.FC = () => {
               height: '54px',
             }}
           >
-            <KhyberEmblem size={54} color="#b67f30" bgColor="#000" />
+            <KhyberEmblem size={54} color="var(--gold)" bgColor="#000" />
             <Menu
               size={20}
               color="#efe8db"
@@ -323,7 +363,7 @@ export const Navbar: React.FC = () => {
                   aria-label="Close navigation menu"
                   style={{ position: 'relative', marginBottom: '2.2rem' }}
                 >
-                  <KhyberEmblem size={56} color="#b67f30" bgColor="#000" />
+                  <KhyberEmblem size={56} color="var(--gold)" bgColor="#000" />
                   <X
                     size={18}
                     color="#efe8db"
@@ -383,20 +423,37 @@ export const Navbar: React.FC = () => {
                             exit={{ opacity: 0, height: 0 }}
                             style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: '0.6rem', marginTop: '0.7rem' }}
                           >
-                            {group.items.map((item) => (
-                              <Link
-                                key={item.label}
-                                to={item.to}
-                                style={{
-                                  fontSize: '0.92rem',
-                                  letterSpacing: '0.1em',
-                                  textTransform: 'uppercase',
-                                  color: 'var(--text-cream-muted)',
-                                }}
-                              >
-                                {item.label}
-                              </Link>
-                            ))}
+                            {group.items.map((item) =>
+                              item.external ? (
+                                <a
+                                  key={item.label}
+                                  href={item.to}
+                                  target={item.to.startsWith('http') ? '_blank' : undefined}
+                                  rel={item.to.startsWith('http') ? 'noreferrer' : undefined}
+                                  style={{
+                                    fontSize: '0.92rem',
+                                    letterSpacing: '0.1em',
+                                    textTransform: 'uppercase',
+                                    color: 'var(--text-cream-muted)',
+                                  }}
+                                >
+                                  {item.label}
+                                </a>
+                              ) : (
+                                <Link
+                                  key={item.label}
+                                  to={item.to}
+                                  style={{
+                                    fontSize: '0.92rem',
+                                    letterSpacing: '0.1em',
+                                    textTransform: 'uppercase',
+                                    color: 'var(--text-cream-muted)',
+                                  }}
+                                >
+                                  {item.label}
+                                </Link>
+                              )
+                            )}
                           </motion.div>
                         )}
                       </AnimatePresence>
@@ -417,16 +474,16 @@ export const Navbar: React.FC = () => {
                   </Link>
 
                   <div style={{ marginTop: '1.5rem', display: 'flex', gap: '1.4rem', alignItems: 'center' }}>
-                    <a href="https://www.facebook.com/profile.php?id=61597712739772" target="_blank" rel="noreferrer" aria-label="Facebook">
-                      <FacebookIcon size={21} color="#b67f30" />
+                    <a href={BUSINESS_INFO.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                      <FacebookIcon size={21} color="var(--gold)" />
                     </a>
-                    <a href="https://www.instagram.com/derakhyber_restaurent/reels/" target="_blank" rel="noreferrer" aria-label="Instagram">
-                      <Instagram size={21} color="#b67f30" />
+                    <a href={BUSINESS_INFO.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                      <Instagram size={21} color="var(--gold)" />
                     </a>
-                    <a href="https://www.tiktok.com/@derakhyber_restaurent" target="_blank" rel="noreferrer" aria-label="TikTok" style={{ color: '#b67f30', fontWeight: 700, fontSize: '0.9rem' }}>
+                    <a href={BUSINESS_INFO.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label="TikTok" style={{ color: 'var(--gold)', fontWeight: 700, fontSize: '0.9rem' }}>
                       TT
                     </a>
-                    <a href="https://www.youtube.com/channel/UCs4eRQwWqihJ-TwG5f0u7DQ" target="_blank" rel="noreferrer" aria-label="YouTube" style={{ color: '#b67f30', fontWeight: 700, fontSize: '0.9rem' }}>
+                    <a href={BUSINESS_INFO.youtubeUrl} target="_blank" rel="noopener noreferrer" aria-label="YouTube" style={{ color: 'var(--gold)', fontWeight: 700, fontSize: '0.9rem' }}>
                       YT
                     </a>
                   </div>

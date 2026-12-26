@@ -64,7 +64,7 @@ export const WhatsNewCarousel: React.FC = () => {
           From Dera Khyber milestones to seasonal celebrations, find out what&apos;s going on at a location near you
         </h2>
 
-        {/* 3-Card Centered Carousel matching COTE screenshot */}
+        {/* 3-Card Centered Carousel */}
         <div
           style={{
             position: 'relative',
@@ -89,15 +89,15 @@ export const WhatsNewCarousel: React.FC = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#b67f30',
+              color: 'var(--gold)',
               transition: 'transform 0.25s ease, color 0.25s ease',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.color = '#e0b363';
+              e.currentTarget.style.color = 'var(--gold-bright)';
               e.currentTarget.style.transform = 'translateX(-3px)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.color = '#b67f30';
+              e.currentTarget.style.color = 'var(--gold)';
               e.currentTarget.style.transform = 'none';
             }}
           >
@@ -142,7 +142,8 @@ export const WhatsNewCarousel: React.FC = () => {
                     <img
                       src={item.image}
                       alt={item.title}
-                      loading="eager"
+                      loading="lazy"
+                      decoding="async"
                       style={{
                         width: '100%',
                         height: '100%',
@@ -206,15 +207,15 @@ export const WhatsNewCarousel: React.FC = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#b67f30',
+              color: 'var(--gold)',
               transition: 'transform 0.25s ease, color 0.25s ease',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.color = '#e0b363';
+              e.currentTarget.style.color = 'var(--gold-bright)';
               e.currentTarget.style.transform = 'translateX(3px)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.color = '#b67f30';
+              e.currentTarget.style.color = 'var(--gold)';
               e.currentTarget.style.transform = 'none';
             }}
           >

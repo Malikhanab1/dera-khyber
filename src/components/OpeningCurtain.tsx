@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { KhyberEmblem, CornerFretwork } from './Ornaments';
 
 /**
@@ -43,17 +43,16 @@ export const OpeningCurtain: React.FC = () => {
   if (phase === 'done') return null;
 
   return (
-    <AnimatePresence>
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'fixed',
-          inset: 0,
-          zIndex: 999,
-          pointerEvents: phase === 'parting' ? 'none' : 'auto',
-          overflow: 'hidden',
-        }}
-      >
+    <div
+      aria-hidden="true"
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 999,
+        pointerEvents: phase === 'parting' ? 'none' : 'auto',
+        overflow: 'hidden',
+      }}
+    >
         {/* Left Heavy Architectural Curtain Panel */}
         <motion.div
           initial={{ x: '0%' }}
@@ -72,10 +71,10 @@ export const OpeningCurtain: React.FC = () => {
           }}
         >
           <div style={{ position: 'absolute', top: '20px', left: '20px', opacity: 0.65 }}>
-            <CornerFretwork position="tl" size={44} color="#b67f30" />
+            <CornerFretwork position="tl" size={44} color="var(--gold)" />
           </div>
           <div style={{ position: 'absolute', bottom: '20px', left: '20px', opacity: 0.65 }}>
-            <CornerFretwork position="bl" size={44} color="#b67f30" />
+            <CornerFretwork position="bl" size={44} color="var(--gold)" />
           </div>
         </motion.div>
 
@@ -97,10 +96,10 @@ export const OpeningCurtain: React.FC = () => {
           }}
         >
           <div style={{ position: 'absolute', top: '20px', right: '20px', opacity: 0.65 }}>
-            <CornerFretwork position="tr" size={44} color="#b67f30" />
+            <CornerFretwork position="tr" size={44} color="var(--gold)" />
           </div>
           <div style={{ position: 'absolute', bottom: '20px', right: '20px', opacity: 0.65 }}>
-            <CornerFretwork position="br" size={44} color="#b67f30" />
+            <CornerFretwork position="br" size={44} color="var(--gold)" />
           </div>
         </motion.div>
 
@@ -156,7 +155,7 @@ export const OpeningCurtain: React.FC = () => {
               background: 'radial-gradient(circle, rgba(182,127,48,0.18) 0%, transparent 72%)',
             }}
           >
-            <KhyberEmblem size={96} color="#e0b363" bgColor="#000000" animated />
+            <KhyberEmblem size={96} color="var(--gold-bright)" bgColor="#000000" animated />
           </motion.div>
 
           <motion.div
@@ -184,7 +183,7 @@ export const OpeningCurtain: React.FC = () => {
               style={{
                 fontFamily: 'var(--font-serif)',
                 fontSize: '1.18rem',
-                color: '#d29d4b',
+                color: 'var(--gold-light)',
                 marginTop: '0.28rem',
                 opacity: 0.9,
               }}
@@ -210,7 +209,7 @@ export const OpeningCurtain: React.FC = () => {
                   height: '100%',
                   width: '100%',
                   transformOrigin: '0% 50%',
-                  background: 'linear-gradient(90deg, #8c621c, #f1d08a, #b67f30)',
+                  background: 'linear-gradient(90deg, #8c621c, #f1d08a, var(--gold))',
                   boxShadow: '0 0 10px rgba(241,208,138,0.8)',
                 }}
               />
@@ -230,6 +229,5 @@ export const OpeningCurtain: React.FC = () => {
           </motion.div>
         </motion.div>
       </div>
-    </AnimatePresence>
   );
 };

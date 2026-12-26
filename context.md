@@ -15,7 +15,7 @@ Persistent reference capturing the architecture, verified client details, visual
 | **GitHub Repo** | https://github.com/Malikhanab1/dera-khyber |
 | **Vercel GitHub App** | Installation ID `82901302` (auto-deploys on push to `main`) |
 | **Local Workspace** | `/home/hanab/Projects/dera-khyber` |
-| **Latest Commit** | `18abb0a` (`main` == `origin/main`, 49 commits total) |
+| **Latest Commit** | `d339920` (`main` == `origin/main`, 50 commits total) + local audit/fix pass |
 
 ---
 
@@ -183,11 +183,11 @@ src/
 ## 8. Potential Next Steps / Handoff Notes
 
 - **Add Website URL to Social Bios:** None of the 4 official social bios list a website yet — add `https://restaurant-demo-kappa-wine.vercel.app` (or a custom domain) to Facebook, Instagram, TikTok, and YouTube.
-- **Swap in Real Restaurant Photos:** Replace `public/images/*.jpg` (especially the 9 cropped variants and generic food photos) with real photography/stills from Dera Khyber's emerald dining room, exterior marquee, and actual dishes once the client supplies high-res files.
-- **Confirm Remaining Menu Prices:** Confirm exact in-store pricing for items marked `Ask` (`Samosa`, `Pakora`, `Chana Chaat`, `Aloo Tikki`, `Mutton Biryani`, `Spiced Chai`).
-- **Real Backend for Reservations & Newsletter:** Reservation forms and newsletter signups currently run client-side (generating `DK-XXXX` confirmation passes & joined toast states); wire to Formspree / Resend / Supabase when ready for live email/SMS alerts.
-- **Untracked Build Artifact:** `tsconfig.app.tsbuildinfo` is currently untracked in the workspace — safe to ignore or add `*.tsbuildinfo` to `.gitignore`.
-- **Visual QA Follow-up:** Recent royal burgundy theme shift (`503bead`–`18abb0a`), hero ember canvas (`79cd82c`), and final transition tweaks (`24b1a40`) passed `npm run build`; optionally do a quick visual screenshot pass on the live Vercel URL.
+- **Swap in Real Restaurant Photos:** Replace the 14 stock/generated images in `public/images/*.jpg` (`feast-left.jpg` and `press-2.jpg` were removed as unused) with real photography/stills from Dera Khyber's emerald dining room, exterior marquee, and actual dishes once the client supplies high-res files.
+- **Confirm Remaining Menu Prices:** Confirm exact in-store pricing for the 6 items marked `Ask` (`Samosa`, `Pakora`, `Chana Chaat`, `Aloo Tikki`, `Mutton Biryani`, `Spiced Chai`).
+- **Activate Live Backend Keys:** `src/lib/submissions.ts` is wired for **Formspree** or **Supabase** (see `.env.example`). Add your env vars in Vercel to switch reservations and newsletter signups from clearly labeled demo preview mode to live delivery/storage.
+- **Gitignore & Untracked Files:** `*.tsbuildinfo` is now ignored in `.gitignore`. Decide whether `dera-khyber-restaurant/` (now synced with verified Columbus OH info) should stay untracked, be gitignored, or move outside the repo so raw media doesn't trigger Vercel deploys.
+- **Visual QA Follow-up:** Do a quick visual screenshot pass on the live Vercel URL after pushing these fixes.
 
 ---
 

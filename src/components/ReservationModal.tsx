@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, Check, Calendar, Users, MapPin } from 'lucide-react';
 import { LOCATIONS } from '../data/siteData';
+import { getLocalTodayISO } from '../lib/dates';
+import { submitReservation } from '../lib/submissions';
 import { KhyberEmblem } from './Ornaments';
 
 interface ReservationModalProps {
@@ -24,24 +26,74 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
       setCity(defaultLocation);
     }
   }, [open, defaultLocation]);
+  const today = getLocalTodayISO();
   const [guests, setGuests] = useState('4');
-  const [date, setDate] = useState('2026-12-26');
-  const [time, setTime] = useState('7:45 PM');
+  const [date, setDate] = useState(today);
+  const [time, setTime] = useState('7:30 PM');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
   const [confirmed, setConfirmed] = useState(false);
+  const [refCode, setRefCode] = useState<string | null>(null);
+  const [demoMode, setDemoMode] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const selectedLoc = LOCATIONS.find((l) => l.slug === city) || LOCATIONS[0];
 
-  const handleConfirm = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim()) return;
-    setConfirmed(true);
-  };
-
   const resetAndClose = () => {
     setConfirmed(false);
+    setError('');
+    setRefCode(null);
     onClose();
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    const prevFocused = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = 'hidden';
+
+    const timer = window.setTimeout(() => {
+      dialogRef.current?.focus();
+    }, 30);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        resetAndClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      prevFocused?.focus?.();
+    };
+  }, [open]);
+
+  const handleConfirm = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || submitting) return;
+    setError('');
+    setSubmitting(true);
+    const res = await submitReservation({
+      name: name.trim(),
+      phone: phone.trim() || undefined,
+      date,
+      time,
+      guests: Number(guests),
+      location: selectedLoc.displayName,
+    });
+    setSubmitting(false);
+    if (!res.ok) {
+      setError(res.error || 'Could not submit reservation.');
+      return;
+    }
+    setRefCode(res.referenceCode || null);
+    setDemoMode(res.mode === 'demo');
+    setConfirmed(true);
   };
 
   return (
@@ -73,6 +125,8 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Reserve Your Table"
+            ref={dialogRef}
+            tabIndex={-1}
             style={{
               width: '100%',
               maxWidth: '560px',
@@ -80,6 +134,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
               border: '1px solid var(--gold)',
               padding: '6px',
               position: 'relative',
+              outline: 'none',
             }}
           >
             <div style={{ border: '1px solid rgba(182,127,48,0.65)', padding: '2.2rem 2rem', position: 'relative' }}>
@@ -93,7 +148,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
               </button>
 
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginBottom: '1.6rem' }}>
-                <KhyberEmblem size={42} color="#b67f30" bgColor="#000" />
+                <KhyberEmblem size={42} color="var(--gold)" bgColor="#000" />
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', margin: '0.75rem 0 0.25rem', color: 'var(--text-cream)' }}>
                   {confirmed ? 'Table Reserved' : 'Reserve Your Table'}
                 </h2>
@@ -122,10 +177,16 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                   <p style={{ fontSize: '1.05rem', color: 'var(--text-cream)', marginBottom: '0.4rem' }}>
                     We look forward to hosting you, <strong>{name}</strong>.
                   </p>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--text-cream-muted)', marginBottom: '1.6rem' }}>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--text-cream-muted)', marginBottom: '0.6rem' }}>
                     {guests} Guests · {date} at {time} · {selectedLoc.shortName}
+                    {refCode ? ` · REF: ${refCode}` : ''}
                   </p>
-                  <button type="button" onClick={resetAndClose} className="btn-cream" style={{ width: '100%' }}>
+                  {demoMode && (
+                    <p style={{ fontSize: '0.78rem', color: 'var(--gold-light)', marginBottom: '1.2rem' }}>
+                      Demo preview — call (614) 275-2022 to finalize your table with the restaurant.
+                    </p>
+                  )}
+                  <button type="button" onClick={resetAndClose} className="btn-cream" style={{ width: '100%', marginTop: demoMode ? 0 : '1rem' }}>
                     Return to Dera Khyber
                   </button>
                 </div>
@@ -188,6 +249,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                     <input
                       type="date"
                       value={date}
+                      min={today}
                       onChange={(e) => setDate(e.target.value)}
                       style={{
                         background: '#000',
@@ -257,8 +319,12 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                     />
                   </div>
 
-                  <button type="submit" className="btn-cream" style={{ width: '100%', marginTop: '0.4rem' }}>
-                    Confirm Reservation
+                  {error && (
+                    <p style={{ color: '#e67c73', fontSize: '0.84rem', margin: 0 }}>{error}</p>
+                  )}
+
+                  <button type="submit" disabled={submitting} className="btn-cream" style={{ width: '100%', marginTop: '0.4rem', opacity: submitting ? 0.7 : 1 }}>
+                    {submitting ? 'Sending Request…' : 'Confirm Reservation'}
                   </button>
                 </form>
               )}

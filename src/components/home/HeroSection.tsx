@@ -13,6 +13,8 @@ import { KhyberEmblem } from '../Ornaments';
  */
 export const HeroSection: React.FC = () => {
   const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  pausedRef.current = paused;
   const [stage, setStage] = useState<'ring' | 'reveal' | 'grill'>('ring');
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -29,13 +31,13 @@ export const HeroSection: React.FC = () => {
   useEffect(() => {
     const t1 = setTimeout(() => setStage('reveal'), 620);
     const t2 = setTimeout(() => {
-      if (!paused) setStage('grill');
+      if (!pausedRef.current) setStage('grill');
     }, 4300);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
     };
-  }, [paused]);
+  }, []);
 
   // Lightweight 60fps floating charcoal ember sparks on <canvas>
   useEffect(() => {
@@ -47,27 +49,25 @@ export const HeroSection: React.FC = () => {
     if (!ctx) return;
 
     let rafId = 0;
-    let visible = true;
+    let running = false;
+    let width = 0;
+    let height = 0;
 
     const resize = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.offsetWidth;
+      height = canvas.offsetHeight;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
     window.addEventListener('resize', resize);
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(canvas);
-
     const count = 26;
     const sparks = Array.from({ length: count }, () => ({
-      x: canvas.width * (0.28 + Math.random() * 0.44),
-      y: canvas.height * (0.45 + Math.random() * 0.52),
+      x: width * (0.28 + Math.random() * 0.44),
+      y: height * (0.45 + Math.random() * 0.52),
       r: 0.9 + Math.random() * 1.9,
       vy: 0.28 + Math.random() * 0.52,
       vx: (Math.random() - 0.5) * 0.35,
@@ -76,32 +76,51 @@ export const HeroSection: React.FC = () => {
     }));
 
     const tick = (t: number) => {
-      if (visible) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (const s of sparks) {
-          s.y -= s.vy;
-          s.x += s.vx + Math.sin(t * 0.0014 + s.phase) * 0.22;
-          if (s.y < canvas.height * 0.12) {
-            s.y = canvas.height * (0.72 + Math.random() * 0.28);
-            s.x = canvas.width * (0.28 + Math.random() * 0.44);
-          }
-          const glow = s.alpha * (0.65 + 0.35 * Math.sin(t * 0.004 + s.phase));
-          const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 3.8);
-          grad.addColorStop(0, `rgba(255, 214, 130, ${glow})`);
-          grad.addColorStop(0.45, `rgba(210, 128, 38, ${glow * 0.55})`);
-          grad.addColorStop(1, 'rgba(182, 127, 48, 0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r * 3.8, 0, Math.PI * 2);
-          ctx.fill();
+      if (!running) return;
+      ctx.clearRect(0, 0, width, height);
+      for (const s of sparks) {
+        s.y -= s.vy;
+        s.x += s.vx + Math.sin(t * 0.0014 + s.phase) * 0.22;
+        if (s.y < height * 0.12) {
+          s.y = height * (0.72 + Math.random() * 0.28);
+          s.x = width * (0.28 + Math.random() * 0.44);
         }
+        const glow = s.alpha * (0.65 + 0.35 * Math.sin(t * 0.004 + s.phase));
+        const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 3.8);
+        grad.addColorStop(0, `rgba(255, 214, 130, ${glow})`);
+        grad.addColorStop(0.45, `rgba(210, 128, 38, ${glow * 0.55})`);
+        grad.addColorStop(1, 'rgba(194, 138, 54, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r * 3.8, 0, Math.PI * 2);
+        ctx.fill();
       }
       rafId = requestAnimationFrame(tick);
     };
-    rafId = requestAnimationFrame(tick);
+
+    const startLoop = () => {
+      if (running) return;
+      running = true;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const stopLoop = () => {
+      running = false;
+      cancelAnimationFrame(rafId);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(canvas);
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
       window.removeEventListener('resize', resize);
       observer.disconnect();
     };
@@ -197,7 +216,7 @@ export const HeroSection: React.FC = () => {
                 cy="120"
                 r="104"
                 fill="none"
-                stroke="#d29d4b"
+                stroke="var(--gold-light)"
                 strokeWidth="1.25"
                 strokeDasharray="660"
                 initial={{ strokeDashoffset: 660 }}
@@ -277,7 +296,7 @@ export const HeroSection: React.FC = () => {
                   }}
                 >
                   <span className="hero-wordmark-text">DERA</span>
-                  <KhyberEmblem size={96} color="#b67f30" filled animated className="hero-center-emblem" />
+                  <KhyberEmblem size={96} color="var(--gold)" filled animated className="hero-center-emblem" />
                   <span className="hero-wordmark-text">KHYBER</span>
                 </div>
 
@@ -292,7 +311,7 @@ export const HeroSection: React.FC = () => {
                     paddingRight: '1rem',
                   }}
                 >
-                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#d29d4b', boxShadow: '0 0 10px #b67f30' }} />
+                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--gold-light)', boxShadow: '0 0 10px var(--gold)' }} />
                   <span
                     style={{
                       fontFamily: 'var(--font-sans)',
@@ -305,7 +324,7 @@ export const HeroSection: React.FC = () => {
                   >
                     A taste of tradition, made royal · Columbus, OH
                   </span>
-                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#d29d4b', boxShadow: '0 0 10px #b67f30' }} />
+                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--gold-light)', boxShadow: '0 0 10px var(--gold)' }} />
                 </div>
 
                 <div
@@ -318,7 +337,7 @@ export const HeroSection: React.FC = () => {
                     fontFamily: 'var(--font-serif)',
                     fontSize: 'clamp(1.05rem, 1.5vw, 1.35rem)',
                     letterSpacing: '0.06em',
-                    color: '#e0b363',
+                    color: 'var(--gold-bright)',
                     textShadow: '0 2px 14px rgba(0,0,0,0.9)',
                     marginTop: '-0.25rem',
                     pointerEvents: 'auto',
@@ -329,7 +348,7 @@ export const HeroSection: React.FC = () => {
                   <a
                     href="tel:+16142752022"
                     dir="ltr"
-                    style={{ unicodeBidi: 'isolate', color: '#e0b363', textDecoration: 'none' }}
+                    style={{ unicodeBidi: 'isolate', color: 'var(--gold-bright)', textDecoration: 'none' }}
                   >
                     (614) 275-2022
                   </a>
@@ -369,7 +388,7 @@ export const HeroSection: React.FC = () => {
               }}
               className="hero-replay-badge"
             >
-              <KhyberEmblem size={20} color="#b67f30" bgColor="#000" />
+              <KhyberEmblem size={20} color="var(--gold)" bgColor="#000" />
               <span>Dera Khyber · Columbus, OH</span>
             </motion.button>
           )}
@@ -389,8 +408,8 @@ export const HeroSection: React.FC = () => {
             width: '44px',
             height: '44px',
             borderRadius: '50%',
-            border: '1px solid #d29d4b',
-            background: '#b67f30',
+            border: '1px solid var(--gold-light)',
+            background: 'var(--gold)',
             boxShadow: '0 0 24px rgba(182, 127, 48, 0.58)',
             display: 'flex',
             alignItems: 'center',
@@ -411,7 +430,7 @@ export const HeroSection: React.FC = () => {
           line-height: 0.92;
           letter-spacing: 0.12em;
           color: #efe8db;
-          -webkit-text-stroke: 1.5px #b67f30;
+          -webkit-text-stroke: 1.5px var(--gold);
           filter: drop-shadow(0 0 22px rgba(182, 127, 48, 0.48)) drop-shadow(0 12px 32px rgba(0, 0, 0, 0.85));
         }
         @media (max-width: 767px) {

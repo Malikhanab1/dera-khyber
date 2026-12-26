@@ -44,12 +44,13 @@ export const PressGridSection: React.FC = () => {
               transition={{ duration: 0.55, delay: idx * 0.05 }}
             >
               {article.url ? (
-                <a href={article.url} target="_blank" rel="noreferrer" className="press-card" style={{ height: '100%' }}>
+                <a href={article.url} target="_blank" rel="noopener noreferrer" className="press-card" style={{ height: '100%' }}>
                   <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', background: '#111' }}>
                     <img
                       src={article.image}
                       alt={article.headline}
-                      loading="eager"
+                      loading="lazy"
+                      decoding="async"
                       className="press-card__img"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
@@ -91,7 +92,8 @@ export const PressGridSection: React.FC = () => {
                     <img
                       src={article.image}
                       alt={article.headline}
-                      loading="eager"
+                      loading="lazy"
+                      decoding="async"
                       className="press-card__img"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
@@ -147,7 +149,7 @@ export const PressGridSection: React.FC = () => {
             bottom: '1.3rem',
             width: '10px',
             height: '14px',
-            background: 'linear-gradient(180deg, #e0b363 0%, #9c6a18 100%)',
+            background: 'linear-gradient(180deg, var(--gold-bright) 0%, #9c6a18 100%)',
             clipPath: 'polygon(50% 0%, 100% 35%, 82% 100%, 18% 100%, 0% 35%)',
             opacity: 0.9,
           }}
@@ -160,7 +162,7 @@ export const PressGridSection: React.FC = () => {
             bottom: '1.3rem',
             width: '10px',
             height: '14px',
-            background: 'linear-gradient(180deg, #e0b363 0%, #9c6a18 100%)',
+            background: 'linear-gradient(180deg, var(--gold-bright) 0%, #9c6a18 100%)',
             clipPath: 'polygon(50% 0%, 100% 35%, 82% 100%, 18% 100%, 0% 35%)',
             opacity: 0.9,
           }}

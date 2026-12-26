@@ -25,8 +25,7 @@ export const CareersPage: React.FC = () => {
           <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.22rem', color: 'var(--text-cream-muted)', maxWidth: '680px', margin: '0 auto 3rem' }}>
             We hire character, curiosity, and devotion to hospitality first. Everything else around the fire can be taught.
           </p>
-          <img
-            src="/images/careers-team.jpg"
+          <img loading="lazy" decoding="async" src="/images/careers-team.jpg"
             alt="Dera Khyber Team"
             style={{ maxWidth: '900px', width: '100%', maxHeight: '460px', objectFit: 'cover', margin: '0 auto', border: '1px solid var(--gold)' }}
           />

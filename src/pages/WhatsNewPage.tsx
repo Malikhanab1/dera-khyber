@@ -70,7 +70,7 @@ export const WhatsNewPage: React.FC = () => {
         <div className="wn-dir-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.65rem' }}>
           {filtered.map((item) => (
             <article key={item.id} style={{ background: 'var(--bg-cream)', color: '#141210', display: 'flex', flexDirection: 'column', overflow: 'hidden', border: '1px solid rgba(182,127,48,0.4)' }}>
-              <img src={item.image} alt={item.title} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
+              <img loading="lazy" decoding="async" src={item.image} alt={item.title} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
               <div style={{ padding: '1.8rem 1.5rem', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'center', gap: '1rem' }}>
                 <div>
                   <span style={{ fontSize: '0.74rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#825711' }}>

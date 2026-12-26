@@ -33,6 +33,8 @@ export const ExperienceTabsSection: React.FC = () => {
             key={activeTab.id}
             src={activeTab.image}
             alt={activeTab.title}
+            loading="lazy"
+            decoding="async"
             initial={{ opacity: 0.25, scale: 1.04 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0.15 }}

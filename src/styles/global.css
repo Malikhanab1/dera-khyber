@@ -5,7 +5,6 @@ html {
   font-size: calc(0.5rem + 0.52vw);
   background-color: var(--bg-obsidian);
   color: var(--text-cream);
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -97,10 +96,10 @@ img {
 }
 ::-webkit-scrollbar-thumb {
   background: #3d2c12;
-  border: 1px solid #b67f3044;
+  border: 1px solid var(--gold-dim);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b67f30;
+  background: var(--gold);
 }
 
 /* Global Architectural Outer Gold Frame */
@@ -260,7 +259,7 @@ img {
   opacity: 0.85;
 }
 
-/* Location Tile Gradient Glows (exact match to COTE inline classes) */
+/* Location Tile Gradient Glows */
 .loc-gradient-green {
   background: radial-gradient(circle at 50% 100%, rgba(30, 108, 57, 0.55) 0%, rgba(16, 48, 28, 0.28) 45%, rgba(0, 0, 0, 0) 78%);
   border-color: #2f8b4d;
@@ -271,7 +270,7 @@ img {
 }
 .loc-gradient-gold {
   background: radial-gradient(circle at 50% 100%, rgba(182, 127, 48, 0.55) 0%, rgba(92, 62, 19, 0.28) 45%, rgba(0, 0, 0, 0) 78%);
-  border-color: #d29d4b;
+  border-color: var(--gold-light);
 }
 .loc-gradient-pink {
   background: radial-gradient(circle at 50% 100%, rgba(255, 0, 164, 0.48) 0%, rgba(120, 0, 130, 0.25) 45%, rgba(0, 0, 0, 0) 78%);
@@ -379,7 +378,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 2rem;
+  gap: 1.45rem;
 }
 
 .nav-link-item {
@@ -706,7 +705,7 @@ img {
   font-size: 9px !important;
 }
 .dk-map-shell .leaflet-control-attribution a {
-  color: #b67f30 !important;
+  color: var(--gold) !important;
 }
 
 .dk-map-pin-wrapper {
@@ -727,7 +726,7 @@ img {
   height: 48px;
   border-radius: 50%;
   background: #000;
-  border: 1.5px solid #d29d4b;
+  border: 1.5px solid var(--gold-light);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -747,7 +746,7 @@ img {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 1.5px solid #d29d4b;
+  border: 1.5px solid var(--gold-light);
   animation: dkPinPulse 2.4s ease-out infinite;
   pointer-events: none;
   z-index: 1;
@@ -755,7 +754,7 @@ img {
 
 .dk-map-pin__label {
   background: rgba(0, 0, 0, 0.94);
-  border: 1px solid #d29d4b;
+  border: 1px solid var(--gold-light);
   color: #efe8db;
   font-family: 'Marcellus', serif;
   font-size: 11px;
@@ -768,14 +767,14 @@ img {
 
 .dk-map-popup .leaflet-popup-content-wrapper {
   background: rgba(5, 4, 3, 0.96);
-  border: 1px solid #b67f30;
+  border: 1px solid var(--gold);
   border-radius: 0;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
 }
 .dk-map-popup .leaflet-popup-tip {
   background: rgba(5, 4, 3, 0.96);
-  border: 1px solid #b67f30;
+  border: 1px solid var(--gold);
 }
 .dk-map-popup .leaflet-popup-close-button {
-  color: #d29d4b !important;
+  color: var(--gold-light) !important;
 }

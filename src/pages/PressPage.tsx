@@ -19,7 +19,7 @@ export const PressPage: React.FC = () => {
           {PRESS_ARTICLES.map((article) => (
             <article key={article.id} className="press-card">
               <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', background: '#111' }}>
-                <img src={article.image} alt={article.headline} className="press-card__img" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img loading="lazy" decoding="async" src={article.image} alt={article.headline} className="press-card__img" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <div style={{ padding: '1.8rem 1.35rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.9rem', flex: 1 }}>
                 <PublicationLogo name={article.publication} />
@@ -36,7 +36,7 @@ export const PressPage: React.FC = () => {
                   <a
                     href={article.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     style={{
                       fontSize: '0.78rem',
                       letterSpacing: '0.14em',
@@ -47,7 +47,9 @@ export const PressPage: React.FC = () => {
                       marginTop: '0.3rem',
                     }}
                   >
-                    Watch Feature Video
+                    {['DoorDash', 'Uber Eats', 'Grubhub'].includes(article.publication)
+                      ? 'Order Online ↗'
+                      : 'Watch Feature Video ↗'}
                   </a>
                 )}
               </div>

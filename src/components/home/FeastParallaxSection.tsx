@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { KhyberEmblem } from '../Ornaments';
 
 /**
- * Full-bleed sticky parallax reveal matching COTE recording tail_02.jpg -> tail_04.jpg:
+ * Full-bleed sticky parallax reveal:
  * Starts on pure obsidian black with oversized 2-line display typography
  * ("A feast for all / your senses"), then as you scroll, a luminous overhead
  * feast photograph rises seamlessly behind the glowing sticky cream headline.
@@ -57,6 +57,7 @@ export const FeastParallaxSection: React.FC = () => {
           }}
         >
           <img
+            loading="lazy"
             decoding="async"
             src="/images/experience-hospitality.jpg"
             alt="Overhead Dera Khyber feast table with glowing brass grill and delicacies"
@@ -89,6 +90,7 @@ export const FeastParallaxSection: React.FC = () => {
           className="feast-float-inset"
         >
           <img
+            loading="lazy"
             decoding="async"
             src="/images/feast-tongs.jpg"
             alt="Charcoal grilled skewers over embers"
@@ -114,6 +116,7 @@ export const FeastParallaxSection: React.FC = () => {
           className="feast-float-inset"
         >
           <img
+            loading="lazy"
             decoding="async"
             src="/images/feast-martini.jpg"
             alt="Chilled elixir poured in crystal coupe"
@@ -159,14 +162,14 @@ export const FeastParallaxSection: React.FC = () => {
               marginTop: '2.2rem',
               fontFamily: 'var(--font-serif)',
               fontSize: '2.4rem',
-              color: '#e0b363',
+              color: 'var(--gold-bright)',
               filter: 'drop-shadow(0 0 14px rgba(182,127,48,0.5))',
             }}
           >
             <span>&ldquo;</span>
-            <KhyberEmblem size={40} color="#d29d4b" bgColor="#000" />
-            <KhyberEmblem size={40} color="#d29d4b" bgColor="#000" />
-            <KhyberEmblem size={40} color="#d29d4b" bgColor="#000" />
+            <KhyberEmblem size={40} color="var(--gold-light)" bgColor="#000" />
+            <KhyberEmblem size={40} color="var(--gold-light)" bgColor="#000" />
+            <KhyberEmblem size={40} color="var(--gold-light)" bgColor="#000" />
             <span>&rdquo;</span>
           </motion.div>
         </div>

@@ -39,7 +39,7 @@ export const OurTeamPage: React.FC = () => {
         {/* Featured Founder Card */}
         {(region === 'FULL TEAM' || region === 'Executive') && (
           <div className="founder-card" style={{ display: 'grid', gridTemplateColumns: '1fr 1.15fr', border: '1px solid var(--gold)', marginBottom: '4rem', background: '#070605' }}>
-            <img src={founder.image} alt={founder.name} style={{ width: '100%', height: '420px', objectFit: 'cover' }} />
+            <img loading="lazy" decoding="async" src={founder.image} alt={founder.name} style={{ width: '100%', height: '420px', objectFit: 'cover' }} />
             <div style={{ padding: '3.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <span style={{ fontSize: '0.8rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>
                 {founder.role}
@@ -57,7 +57,7 @@ export const OurTeamPage: React.FC = () => {
         <div className="team-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.6rem' }}>
           {rest.map((member) => (
             <article key={member.id} style={{ border: '1px solid rgba(182,127,48,0.45)', background: '#070605', overflow: 'hidden' }}>
-              <img src={member.image} alt={member.name} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
+              <img loading="lazy" decoding="async" src={member.image} alt={member.name} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
               <div style={{ padding: '1.75rem' }}>
                 <span style={{ fontSize: '0.74rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>
                   {member.region} · {member.role}

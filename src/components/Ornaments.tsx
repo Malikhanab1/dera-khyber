@@ -12,12 +12,12 @@ interface EmblemProps {
 
 /**
  * Signature Dera Khyber circular rosette crest.
- * Mirrors the circular gold flower emblem on COTE, redesigned as a
+ * Signature Dera Khyber circular rosette crest designed as a
  * Mughal-Khyber 8-petal lotus star inside a double-ring seal.
  */
 export const KhyberEmblem: React.FC<EmblemProps> = ({
   size = 56,
-  color = '#b67f30',
+  color = 'var(--gold)',
   bgColor = '#000000',
   filled = false,
   className = '',
@@ -125,7 +125,7 @@ export const CornerFretwork: React.FC<{
   size?: number;
   color?: string;
   className?: string;
-}> = ({ position, size = 34, color = '#b67f30', className = '' }) => {
+}> = ({ position, size = 34, color = 'var(--gold)', className = '' }) => {
   const transforms: Record<string, string> = {
     tl: 'none',
     tr: 'scaleX(-1)',
@@ -156,7 +156,7 @@ export const CornerFretwork: React.FC<{
 export const MiniCornerFret: React.FC<{
   position: 'tl' | 'tr' | 'bl' | 'br';
   color?: string;
-}> = ({ position, color = '#b67f30' }) => {
+}> = ({ position, color = 'var(--gold)' }) => {
   const styles: Record<string, React.CSSProperties> = {
     tl: { top: 5, left: 5, transform: 'none' },
     tr: { top: 5, right: 5, transform: 'scaleX(-1)' },
@@ -184,7 +184,7 @@ export const DottedEmblemDivider: React.FC<{
   color?: string;
   emblemSize?: number;
   className?: string;
-}> = ({ color = '#b67f30', emblemSize = 36, className = '' }) => (
+}> = ({ color = 'var(--gold)', emblemSize = 36, className = '' }) => (
   <div
     className={className}
     style={{ display: 'flex', alignItems: 'center', gap: '1.1rem', width: '100%' }}
@@ -240,114 +240,10 @@ export const PublicationLogo: React.FC<{ name: string }> = ({ name }) => {
           UBER EATS
         </span>
       );
-    case 'Robb Report':
+    case 'Grubhub':
       return (
-        <span
-          style={{
-            fontFamily: 'Playfair Display, Georgia, serif',
-            fontWeight: 700,
-            fontSize: '1.45rem',
-            letterSpacing: '-0.02em',
-            color: '#000',
-          }}
-        >
-          RobbReport
-        </span>
-      );
-    case 'Forbes':
-      return (
-        <span
-          style={{
-            fontFamily: 'Playfair Display, Georgia, serif',
-            fontWeight: 700,
-            fontSize: '1.75rem',
-            letterSpacing: '-0.03em',
-            color: '#000',
-          }}
-        >
-          Forbes
-        </span>
-      );
-    case 'Condé Nast Traveler':
-      return (
-        <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', lineHeight: 1.05 }}>
-          <span
-            style={{
-              fontFamily: 'Cormorant Garamond, Georgia, serif',
-              fontSize: '0.88rem',
-              fontStyle: 'italic',
-              letterSpacing: '0.04em',
-              color: '#000',
-            }}
-          >
-            Condé Nast
-          </span>
-          <span
-            style={{
-              fontFamily: 'Marcellus, serif',
-              fontSize: '1.3rem',
-              letterSpacing: '0.06em',
-              color: '#000',
-            }}
-          >
-            Traveler
-          </span>
-        </span>
-      );
-    case 'FOOD & WINE':
-      return (
-        <span
-          style={{
-            fontFamily: 'Marcellus, serif',
-            fontSize: '1.22rem',
-            letterSpacing: '0.12em',
-            color: '#000',
-            fontWeight: 600,
-          }}
-        >
-          FOOD &amp; WINE
-        </span>
-      );
-    case 'Wine Spectator':
-      return (
-        <span
-          style={{
-            fontFamily: 'Cormorant Garamond, Georgia, serif',
-            fontSize: '1.5rem',
-            fontWeight: 700,
-            fontStyle: 'italic',
-            color: '#000',
-          }}
-        >
-          Wine Spectator
-        </span>
-      );
-    case 'RESY':
-      return (
-        <span
-          style={{
-            fontFamily: 'Tenor Sans, sans-serif',
-            fontSize: '1.45rem',
-            letterSpacing: '0.18em',
-            fontWeight: 600,
-            color: '#000',
-          }}
-        >
-          RESY
-        </span>
-      );
-    case 'Grub Street':
-      return (
-        <span
-          style={{
-            fontFamily: 'Playfair Display, Georgia, serif',
-            fontSize: '1.38rem',
-            fontWeight: 700,
-            letterSpacing: '0.02em',
-            color: '#000',
-          }}
-        >
-          GRUB STREET
+        <span style={{ fontFamily: 'Tenor Sans, sans-serif', fontSize: '1.24rem', letterSpacing: '0.14em', fontWeight: 700, color: '#6e1420' }}>
+          GRUBHUB
         </span>
       );
     default:
@@ -371,9 +267,9 @@ export const MenuEngraving: React.FC<{
           <ellipse cx="40" cy="30" rx="30" ry="12" />
           <ellipse cx="40" cy="30" rx="22" ry="8" strokeDasharray="3 2" />
           <path d="M22 28H58M26 24H54M26 32H54" strokeWidth="0.9" />
-          <path d="M30 22 C31 15, 29 12, 32 7" stroke="#b67f30" strokeWidth="1.1" />
-          <path d="M40 20 C42 13, 39 9, 41 4" stroke="#b67f30" strokeWidth="1.1" />
-          <path d="M50 22 C49 15, 51 12, 48 7" stroke="#b67f30" strokeWidth="1.1" />
+          <path d="M30 22 C31 15, 29 12, 32 7" stroke="var(--gold)" strokeWidth="1.1" />
+          <path d="M40 20 C42 13, 39 9, 41 4" stroke="var(--gold)" strokeWidth="1.1" />
+          <path d="M50 22 C49 15, 51 12, 48 7" stroke="var(--gold)" strokeWidth="1.1" />
         </>
       )}
       {type === 'chop' && (
@@ -381,14 +277,14 @@ export const MenuEngraving: React.FC<{
           <path d="M14 34 C14 20, 28 14, 42 18 C52 21, 56 30, 50 38 C44 45, 20 44, 14 34 Z" />
           <path d="M50 29 L68 18 L71 22 L53 33" />
           <circle cx="29" cy="28" r="4" strokeDasharray="2 2" />
-          <path d="M22 35 C28 38, 38 38, 43 32" stroke="#b67f30" strokeWidth="0.9" />
+          <path d="M22 35 C28 38, 38 38, 43 32" stroke="var(--gold)" strokeWidth="0.9" />
         </>
       )}
       {type === 'handi' && (
         <>
           <path d="M20 26 C18 40, 26 46, 40 46 C54 46, 62 40, 60 26 Z" />
           <ellipse cx="40" cy="26" rx="20" ry="5" />
-          <ellipse cx="40" cy="22" rx="14" ry="3.5" stroke="#b67f30" />
+          <ellipse cx="40" cy="22" rx="14" ry="3.5" stroke="var(--gold)" />
           <circle cx="40" cy="15" r="3" />
           <path d="M18 30 C13 30, 13 36, 19 36M62 30 C67 30, 67 36, 61 36" />
         </>
@@ -398,7 +294,7 @@ export const MenuEngraving: React.FC<{
           <ellipse cx="40" cy="36" rx="26" ry="10" />
           <path d="M14 36V42 C14 48, 66 48, 66 42V36" />
           <rect x="25" y="18" width="30" height="14" rx="2" fill="#efe8db" />
-          <ellipse cx="40" cy="18" rx="15" ry="4.5" stroke="#b67f30" />
+          <ellipse cx="40" cy="18" rx="15" ry="4.5" stroke="var(--gold)" />
           <circle cx="34" cy="18" r="1.4" fill={color} />
           <circle cx="40" cy="17.5" r="1.4" fill={color} />
           <circle cx="46" cy="18" r="1.4" fill={color} />
@@ -409,7 +305,7 @@ export const MenuEngraving: React.FC<{
           <path d="M26 12 H54 L44 30 H36 Z" />
           <line x1="40" y1="30" x2="40" y2="46" />
           <ellipse cx="40" cy="46" rx="12" ry="3" />
-          <path d="M30 20 H50" stroke="#b67f30" strokeWidth="1" />
+          <path d="M30 20 H50" stroke="var(--gold)" strokeWidth="1" />
         </>
       )}
     </svg>

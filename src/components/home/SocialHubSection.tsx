@@ -159,7 +159,7 @@ export const SocialHubSection: React.FC = () => {
                 <a
                   href={ch.href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="btn-ochre"
                   style={{ width: '100%', padding: '0.72rem 1rem', fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'uppercase', gap: '0.4rem' }}
                 >
@@ -168,7 +168,7 @@ export const SocialHubSection: React.FC = () => {
                 <a
                   href={ch.profileHref}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   style={{
                     textAlign: 'center',
                     fontSize: '0.76rem',

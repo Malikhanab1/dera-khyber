@@ -5,7 +5,7 @@ import { LOCATIONS } from '../../data/siteData';
 import { CornerFretwork } from '../Ornaments';
 
 /**
- * Flush architectural location grid matching COTE screen recording frame_17.jpg:
+ * Flush architectural location grid:
  * shared crisp 1px gold borders, intricate 4-corner geometric fretwork lattice,
  * and smooth luminous gradient rising on hover with vertical title glide.
  */
@@ -88,16 +88,16 @@ export const LocationsGridSection: React.FC = () => {
 
                   {/* 4 Authentic Geometric Corner Fretwork Motifs */}
                   <div style={{ position: 'absolute', top: 0, left: 0 }}>
-                    <CornerFretwork position="tl" size={26} color={isHovered ? '#e0b363' : '#b67f30'} />
+                    <CornerFretwork position="tl" size={26} color={isHovered ? 'var(--gold-bright)' : 'var(--gold)'} />
                   </div>
                   <div style={{ position: 'absolute', top: 0, right: 0 }}>
-                    <CornerFretwork position="tr" size={26} color={isHovered ? '#e0b363' : '#b67f30'} />
+                    <CornerFretwork position="tr" size={26} color={isHovered ? 'var(--gold-bright)' : 'var(--gold)'} />
                   </div>
                   <div style={{ position: 'absolute', bottom: 0, left: 0 }}>
-                    <CornerFretwork position="bl" size={26} color={isHovered ? '#e0b363' : '#b67f30'} />
+                    <CornerFretwork position="bl" size={26} color={isHovered ? 'var(--gold-bright)' : 'var(--gold)'} />
                   </div>
                   <div style={{ position: 'absolute', bottom: 0, right: 0 }}>
-                    <CornerFretwork position="br" size={26} color={isHovered ? '#e0b363' : '#b67f30'} />
+                    <CornerFretwork position="br" size={26} color={isHovered ? 'var(--gold-bright)' : 'var(--gold)'} />
                   </div>
 
                   <span
